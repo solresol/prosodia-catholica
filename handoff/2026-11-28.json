@@ -1,6 +1,6 @@
 {
   "ack": null,
-  "claim": null,
+  "claim": "24c5e372-889e-4c94-a41a-3751ba64d015",
   "mode": "production",
   "request": {
     "day": "2026-11-28",
