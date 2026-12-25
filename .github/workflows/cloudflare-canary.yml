@@ -1,0 +1,55 @@
+name: Herodian Cloudflare canary
+on:
+  push:
+    branches: [cloudflare-static-canary]
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [dry-run, canary, production]
+        required: true
+        default: dry-run
+permissions:
+  contents: read
+concurrency:
+  group: herodian-production-lifecycle
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.24.0'
+      - run: python -m unittest discover -s tests -v
+      - run: SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)" python tests/offline_build.py --out site
+      - name: Test actual browser interaction with isolated checked files
+        run: |
+          python -m pip install playwright==1.62.0
+          python -m playwright install --with-deps chromium
+          python tests/browser_smoke_cloudflare.py
+      - run: npm install --prefix "$RUNNER_TEMP/herodian-wrangler" --no-audit --no-fund wrangler@4.177.0
+      - name: Dry run (never needs credentials)
+        env:
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          python -m ci.cloudflare_publish --mode canary --wrangler "$RUNNER_TEMP/herodian-wrangler/node_modules/.bin/wrangler" --dry-run
+          python -m ci.cloudflare_publish --mode production --wrangler "$RUNNER_TEMP/herodian-wrangler/node_modules/.bin/wrangler" --dry-run
+      - name: Deploy explicitly requested checked canary / production
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && (inputs.mode == 'canary' || inputs.mode == 'production')
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.HERODIAN_CLOUDFLARE_API_TOKEN }}
+          WRANGLER_SEND_METRICS: 'false'
+          MODE: ${{ inputs.mode }}
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_ACCOUNT_ID" && test -n "$CLOUDFLARE_API_TOKEN"
+          test "$(git rev-parse HEAD)" = "$(git ls-remote origin refs/heads/main | cut -f 1)"
+          python -m ci.cloudflare_publish --mode "$MODE" --wrangler "$RUNNER_TEMP/herodian-wrangler/node_modules/.bin/wrangler" --full

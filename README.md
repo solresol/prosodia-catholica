@@ -20,7 +20,18 @@ not independent evidence for the relationship the comparison tried to measure.
 Historical overlap data remains untouched in the database, but is no longer
 computed, queried or displayed by this project.
 
-## Current pipeline (DB → translation → static site)
+## Current hosted pipeline (Git → tested static site)
+
+`content/passages.json` is the canonical public corpus; it includes approved translations,
+summaries and sandboxed educational gadgets. `content/legacy-lines.json` is the frozen
+public compatibility artifact, not an editable corpus. Build independently of PostgreSQL,
+network or model credentials with `python tests/offline_build.py --out site`.
+The hosted GitHub Actions lifecycle reconciles accepted handoffs, checks the exact
+resulting SHA, publishes and only then writes the receipt and enqueues more work.
+AI generation remains in Codex Cloud. See [the lifecycle](docs/hosted-ssh-deployment.md)
+and [Cloudflare migration](docs/cloudflare-static-deployment.md).
+
+## Legacy pipeline (DB → translation → static site; rollback only)
 
 This repo includes a small PostgreSQL-backed pipeline to:
 - translate a few more lines per day with OpenAI (`gpt-6-sol` by default)

@@ -16,3 +16,7 @@ HerodianCathPros.txt
 
 # Local content transaction locks
 content/*.lock
+
+# Disposable exact static deployment staging
+cf-site/
+.wrangler/

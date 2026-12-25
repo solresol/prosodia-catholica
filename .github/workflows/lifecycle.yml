@@ -55,7 +55,21 @@ jobs:
           configured=subprocess.run(['git','config','--global','http.https://github.com/.extraheader',header],check=False,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
           if configured.returncode:raise SystemExit('Temporary Git authentication setup failed')
           PY
+      - name: Install pinned Wrangler for Cloudflare production
+        if: vars.HERODIAN_CLOUDFLARE_PRODUCTION_ACTIVE == 'true'
+        run: npm install --prefix "$RUNNER_TEMP/herodian-wrangler" --no-audit --no-fund wrangler@4.177.0
+      - name: Reconcile, check resulting SHA, publish and enqueue using Cloudflare
+        if: vars.HERODIAN_CLOUDFLARE_PRODUCTION_ACTIVE == 'true'
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.HERODIAN_CLOUDFLARE_API_TOKEN }}
+          WRANGLER_SEND_METRICS: 'false'
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_ACCOUNT_ID" && test -n "$CLOUDFLARE_API_TOKEN"
+          python ci/lifecycle.py --cloudflare --wrangler "$RUNNER_TEMP/herodian-wrangler/node_modules/.bin/wrangler"
       - name: Reconcile, check resulting SHA, publish and enqueue
+        if: vars.HERODIAN_CLOUDFLARE_PRODUCTION_ACTIVE != 'true'
         env:
           DEPLOY_KEY: ${{ secrets.HERODIAN_DEPLOY_KEY }}
           TRUSTED_HOSTS: ${{ vars.HERODIAN_KNOWN_HOSTS }}

@@ -32,6 +32,10 @@ class Operations:
         command(sys.executable,'tests/offline_build.py','--out',str(self.args.site),env=env)
     def publication(self,sha):
         verified_gate(sha,sha,self.current(),'success')
+        if self.args.cloudflare:
+            from ci.cloudflare_publish import STAGE, publish as cloudflare_publish
+            self.stage=STAGE
+            return cloudflare_publish(self.args.site,self.args.wrangler)
         self.stage=SSH_PUBLISH
         return publish(self.args.site,self.args.host,self.args.path,self.args.key,self.args.known_hosts)
     def receipt(self,record):
@@ -65,10 +69,14 @@ def cycle(ops,now):
 
 def main():
     p=argparse.ArgumentParser(__doc__)
-    for name in ('host','path','key','known-hosts'):p.add_argument('--'+name,required=True)
+    for name in ('host','path','key','known-hosts'):p.add_argument('--'+name)
+    p.add_argument('--cloudflare',action='store_true')
+    p.add_argument('--wrangler')
     p.add_argument('--site',type=Path,default=ROOT/'site')
     p.add_argument('--receipt',type=Path,default=ROOT/'publication.json')
     a=p.parse_args()
+    if a.cloudflare and not a.wrangler:p.error("Cloudflare mode requires explicit Wrangler path")
+    if not a.cloudflare and not all((a.host,a.path,a.key,a.known_hosts)):p.error("SSH mode requires explicit host/path/key/known-hosts")
     ops=Operations(a)
     try:print('Published checked source '+cycle(ops,datetime.now(ZoneInfo('Australia/Sydney'))))
     except Exception as error:
