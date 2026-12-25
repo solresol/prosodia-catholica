@@ -44,7 +44,11 @@ def verify_file(root,relative,digest,mode,route):
     request=Request(url,headers={'Cache-Control':'no-cache','User-Agent':'Prosodia-Catholica-deployment-check (+https://github.com/solresol/prosodia-catholica)'})
     with urlopen(request,timeout=30) as response:
         if response.status!=200 or response.geturl()!=url:raise PublicationError(STAGE,'Unexpected status or redirect: '+relative)
-        if response.headers.get_content_type()!=MIME[Path(relative).suffix]:raise PublicationError(STAGE,'Unexpected MIME type: '+relative)
+        actual=response.headers.get_content_type()
+        required=MIME[Path(relative).suffix]
+        if actual!=required:
+            safe_actual=actual if re.fullmatch(r'[a-z0-9.+-]+/[a-z0-9.+-]+',actual) else 'invalid MIME'
+            raise PublicationError(STAGE,f'Unexpected MIME type: {relative} (expected {required}, got {safe_actual})')
         robots=response.headers.get('X-Robots-Tag','').lower()
         if ('noindex' in robots)!=(mode=='canary'):raise PublicationError(STAGE,'Unexpected robots header: '+relative)
         body=response.read((Path(root)/relative).stat().st_size+4097)
@@ -63,12 +67,12 @@ def verify(root,expected,mode,full=False):
         if name not in expected:raise ValueError('Missing site route '+name)
     def check(job):
         n,r=job
-        # Bounded propagation retry for stale bytes/headers only, never HTTP auth/denials.
+        # Bounded propagation retry for stale bytes, robots or MIME headers only, never HTTP auth/denials.
         until=time.monotonic()+90
         while True:
             try:verify_file(root,n,expected[n],mode,r);return
             except PublicationError as error:
-                if time.monotonic()>=until or not str(error).startswith(('Content mismatch: ','Unexpected robots header: ')):raise
+                if time.monotonic()>=until or not str(error).startswith(('Content mismatch: ','Unexpected robots header: ','Unexpected MIME type: ')):raise
                 time.sleep(5)
             except (HTTPError,URLError,TimeoutError) as error:
                 raise PublicationError(STAGE,'HTTP check failed: '+n+' ('+type(error).__name__+')') from None
