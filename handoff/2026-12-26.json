@@ -37,5 +37,295 @@
       }
     }
   },
-  "result": null
+  "result": {
+    "day": "2026-12-26",
+    "new": {
+      "candidate": {
+        "css": "body{margin:0;background:#f7f5ed;color:#183941;font:16px/1.5 system-ui}main{max-width:48rem;margin:auto;padding:1rem}small,label{font-weight:700;letter-spacing:.05em}h2,h3{font: bold 1.55rem Georgia,serif;margin:.3em 0}h3{color:#8b3c25}button,input{padding:.55em;font:inherit;border:1px solid #517573;border-radius:.4em;background:white;color:inherit}button{cursor:pointer;background:#155552;color:white}button:hover{background:#853c28}div,nav{display:flex;gap:.4em;margin:.5em 0}nav{flex-wrap:wrap}input{flex:1;min-width:0}article{background:white;border-left:4px solid #ca8154;padding:.7em;margin:.7em 0}li{margin:.3em 0}ol{padding-left:1.5em}b{font: bold 1.15em Georgia,serif}",
+        "html": "<main><small>1.278 · GEOGRAPHY</small>\n<h2>One name, several places</h2>\n<p>Choose a name, then follow the Greek clues. Which entry counts its cities with ordinal numbers?</p>\n<label for=\"q\">Find a Greek name or clue</label>\n<div><input id=\"q\" placeholder=\"Try τρίτη\"><button id=\"clear\">Reset</button></div>\n<nav></nav><section aria-live=\"polite\"></section></main>",
+        "js": "const entries=[\n['Διομήδεια','Look for three different kinds of place.', ['πόλις Δαυνίων','A city of the Daunians founded by Diomedes'],['νῆσος','An island'],['τόπος Διομήδεια πλησίον Ἀργυρίππων','A place near the Argyrippans']],\n['Ἐλάτεια','The repeated ἔστι καὶ adds another place each time.', ['πόλις Φωκίδος','A city of Phocis named after Elatus'],['ἔστι καὶ Θετταλίας','Also one in Thessaly'],['ἔστι καὶ Θεσπρωτίας','Also one in Thesprotia, also called Elatria with an r']],\n['Ἐπιφάνεια','The first city has no number. The ordinals start with the second.', ['πόλις Συρίας','A city of Syria opposite Raphaneae'],['δευτέρα Κιλικίας','Second, in Cilicia'],['τρίτη Βιθυνίας','Third, in Bithynia'],['τετάρτη κατὰ Τίγριν','Fourth, on the Tigris']]];\nconst q=document.querySelector('#q'), results=document.querySelector('section');\nconst key=s=>s.normalize('NFD').replace(/\\p{M}/gu,'').toLowerCase().replace(/ς/g,'σ');\nfunction show(){\n results.replaceChildren();\n const term=key(q.value.trim());\n for(const [name,hint,...rows] of entries){\n if(![name,...rows.map(r=>r[0])].some(s=>key(s).includes(term))) continue;\n const card=document.createElement('article');\n card.innerHTML='<h3 lang=\"grc\">'+name+'</h3>'+hint+'<ol>'+rows.map(([g,e])=>'<li><b lang=\"grc\">'+g+'</b> — '+e+'</li>').join('')+'</ol>';\n results.append(card);\n }\n if(!results.children.length) results.textContent='No match in these three entries.';\n}\nfor(const [name] of entries){\n const btn=document.createElement('button');btn.textContent=name;\n btn.onclick=()=>{q.value=name;show()};document.querySelector('nav').append(btn);\n}\nq.oninput=show; document.querySelector('#clear').onclick=()=>{q.value='';show();q.focus()};show();"
+      },
+      "original": {
+        "english_translation": "…and τὸ ὄζειν; for the wells were foul-smelling. Diomēdeia: a city of the Daunians, a foundation of Diomedes; and there is also the island Diomēdeia. There is also a place called Diomēdeia near the Argyrippans. Elateia: a city of Phocis, from Elatus; there is also one in Thessaly; there is also one in Thesprotia, which they also call Elatria with an ‘r’. Elegeia: a district beyond the Euphrates—Arrian in book 8 of the Parthica. Emeia: a place near Mycenae; and it is called Emeia because Cerberus, having come up from Hades, vomited there, or because Thyestes, after eating his own children, vomited there. Epiphaneia: a city of Syria, opposite Raphaneae, on the borders of Aradus; a second in Cilicia; a third in Bithynia; a fourth on the Tigris. Erikeia: a deme at Athens of the Aigeis tribe. Erystheia: a city of Cyprus. Eugeia: a district of Arcadia—Theopompus in the twenty-sixth book. Euelgeia: a city—Hecataeus in the Periegesis. Eukarp(e)ia: a deme of Lesser Phrygia. Eumeneia: a city of Phrygia, so called by Attalus from Eumenes Philadelphus; or else Hyllus, having stayed well, gave it this name. A second is in Caria, a third in Hyrcania. Euōnymeia: a city of Caria; there is also a deme of the Athenians, from Euōnymus son of Earth and Sky, or of Cephisus; and the deme is also called Euōnymos. Ēetiōneia: thus the other headland of the Peiraeus, from Ēetiōn. Hērakleia: a city of Thrace on the Pontus, famous; a second in Sicily; a third in Lydia; a fourth in Libya; a fifth in Sardinia; a sixth in Italy; a seventh in Celtica; an eighth in Thessaly; a ninth in Caria; a tenth in the Lydian Taurus; an eleventh between Scythia and India; a twelfth, an island in the Carpathian Sea; a thirteenth in Syria; a fourteenth in Phoenicia; a fifteenth in Pieria; a sixteenth, a city and an island …; a seventeenth in Crete; an eighteenth in Pisaea; a nineteenth in Caria, the one called Albakios, inland; a twentieth, a city by Cymaea of Aeolis; a twenty-first, a city of Acarnania; a twenty-second, an island in the Atlantic; a twenty-third in Macedonia, a foundation of Amyntas son of Philip. Isokrateia: one of the Amazons. Thōkneia: a city of Arcadia, from Thōknos—Pausanias in the eighth book (c. 3, 2). Ilourgeia: a city of Iberia—Polybius in the eleventh. Kaisareia: the metropolis of Cappadocia, formerly Eusebeia and Mazaca, as Strabo says; and there are also other places called by this name. Kalaureia: a small island off Crete, from Kalaurus son of Poseidon. Karpeia: thus some people refer to the city Kalpē. Kassandreia: a city of Macedonia near Thrace, once called Potidaea, from Cassander son of Antipater. Kekryphaleia: a certain headland, around which the Athenians defeated the Aeginetans; but some say it is itself an island of the Peloponnese. Korōneia: a city of Boeotia—Hecataeus in Europa—from Korōnos son of Thersander; a second, a city of the Peloponnese between Sicyon and Corinth; a third of Phthiotis; there is also a fort of Ambracia; a fourth, a city of Cyprus; there is also a peninsula off Attica. Kraneia: a district of the Ambraciots—Theopompus in the fifty-first. Kybeleia: a city of Ionia—Hecataeus in Asia. Kyneteia: a city of Argos—Callimachus in the second. Lagineia: a small town of Bithynia. Laeia: a city of Caria—Hecataeus in Asia. Lakereia: a city of Magnesia—Hellanicus …",
+        "gadget_css": null,
+        "gadget_html": null,
+        "gadget_js": null,
+        "greek_text": "δὲ τὸ ὄζειν. δυσώδη γὰρ τὰ φρέατα εἶχε. Διομήδεια πόλις Δαυνίων κτίσμα Διομήδους. καὶ νῆσος ἡ Διομήδεια. ἔστι καὶ τόπος Διομήδεια πλησίον Ἀργυρίππων. Ἐλάτεια πόλις Φωκίδος ἀπὸ Ἐλάτου. ἔστι καὶ Θετταλίας. ἔστι καὶ Θεσπρωτίας, ἣν καὶ Ἐλατρίαν φασὶ διὰ τοῦ 'ρ'. Ἐλέγεια χωρίον πέραν Εὐφράτου. Ἀρριανὸς ἐν Παρθικῶν ηʹ. Ἔμεια τόπος πλησίον Μυκηνῶν. Ἔμεια δὲ λέγεται, ἐπειδὴ ἐκεῖ ἤμεσεν ὁ Κέρβερος ἀνελθὼν ἐκ τοῦ Ἅιδου ἢ ἐπειδὴ ὁ Θυέστης φαγὼν τὰ τέκνα αὐτοῦ ἐκεῖ ἤμεσεν. Ἐπιφάνεια πόλις Συρίας κατὰ Ῥαφανέας ἐν μεθορίοις Ἀράδου. δευτέρα Κιλικίας. τρίτη Βιθυνίας. τετάρτη κατὰ Τίγριν. Ἐρίκεια δῆμος Ἀθήνησι τῆς Αἰγηΐδος φυλῆς. Ἐρύσθεια πόλις Κύπρου. Εὔγεια χωρίον Ἀρκαδίας. Θεόπομπος εἰκοστῷ ἕκτῳ. Εὐέλγεια πόλις. Ἑκαταῖος περιηγήσει. Εὐκάρπεια δῆμος τῆς μικρᾶς Φρυγίας. Εὐμένεια πόλις Φρυγίας Ἀττάλου καλέσαντος ἀπὸ Εὐμενοῦς τοῦ Φιλαδέλφου. ἢ Ὕλλος καλῶς μείνας ὠνόμασεν οὕτως. δευτέρα Καρίας, τρίτη ἐπὶ Ὑρκανίᾳ. Εὐωνύμεια πόλις Καρίας. ἔστι καὶ δῆμος Ἀθηναίων ἀπὸ Εὐωνύμου τοῦ Γῆς καὶ Οὐρανοῦ ἢ Κηφισοῦ. λέγεται καὶ ὁ δῆμος Εὐώνυμος. Ἠετιώνεια, οὕτως ἡ ἑτέρα τοῦ Πειραιέως ἄκρα ἀπὸ Ἠετίωνος Ἡράκλεια πόλις Θρᾴκης ἐν τῷ Πόντῳ διάσημος. βʹ Σικελίας. γʹ Λυδίας. δʹ Λιβύης. εʹ Σαρδοῦς. ϛʹ Ἰταλίας. ζʹ Κελτικῆς. ηʹ Θεσσαλίας. θʹ Καρίας. ιʹ ἐν τῷ Λυδίῳ Ταύρῳ. ιαʹ μεταξὺ Σκυθίας καὶ Ἰνδικῆς. ιβʹ νῆσος ἐν τῷ Καρπαθίῳ πελάγει. ιγʹ Συρίας. ιδʹ Φοινίκης. ιεʹ Πιερίας. ιϛʹ πόλις καὶ νῆσος.... ιζʹ Κρήτης. ιηʹ Πισαϊκή. ιθʹ Καρίας, ἡ λεγομένη Ἀλβάκιος, μεσόγειος. κʹ πόλις πρὸς τῇ Κυμαίᾳ τῆς Αἰολίδος. καʹ Ἀκαρνανίας πόλις. κβʹ νῆσος ἐν τῷ Ἀτλαντικῷ. κγʹ Μακεδονίας, Ἀμύντου τοῦ Φιλίππου κτίσμα. Ἰσοκράτεια μία τῶν Ἀμαζόνων. Θώκνεια πόλις Ἀρκαδίας ἀπὸ Θώκνου. Παυσανίας ὀγδόῳ (c. 3, 2). Ἰλούργεια πόλις Ἰβηρίας. Πολύβιος ἑνδεκάτῃ. Καισάρεια μητρόπολις τῆς Καππαδοκίας ἡ πρὶν Εὐσέβεια καὶ Μάζακα ὡς Στράβων. εἰσὶ καὶ ἄλλαι τούτῳ τῷ ὀνόματι προσαγορευόμεναι. Καλαύρεια νησίδιον πρὸς τῇ Κρήτῃ ἀπὸ Καλαύρου τοῦ Ποσειδῶνος. Κάρπεια· οὕτως τινὲς τὴν Κάλπην πόλιν φασί. Κασάνδρεια πόλις Μακεδονίας πρὸς τῇ Θρᾴκῃ, ἥ ποτε Ποτίδαια λεγομένη, ἀπὸ Κασάνδρου τοῦ Ἀντιπάτρου. Κεκρυφάλεια ἄκρα τις, περὶ ἣν ἐνίκησαν Αἰγινήτας Ἀθηναῖοι. τινὲς δὲ νῆσον αὐτήν φασι Πελοποννήσου. Κορώνεια πόλις Βοιωτίας. Ἑκαταῖος Εὐρώπῃ. ἀπὸ Κορώνου τοῦ Θερσάνδρου. δευτέρα πόλις Πελοποννήσου μεταξὺ Σικυῶνος καὶ Κορίνθου. τρίτη τῆς Φθιώτιδος. ἔστι καὶ φρούριον τῆς Ἀμβρακίας. τετάρτη πόλις Κύπρου. ἔστι καὶ χερρόνησος πρὸς τὴν Ἀττικήν. Κράνεια χωρίον Ἀμβρακιωτῶν. Θεόπομπος πεντηκοστῷ πρώτῳ. Κυβέλεια πόλις Ἰωνίας. Ἑκαταῖος Ἀσίᾳ. Κυνέτεια πόλις Ἄργους. Καλλίμαχος δευτέρῳ. Λαγίνεια πολίχνιον Βιθυνίας. Λάεια πόλις Καρίας. Ἑκαταῖος Ἀσίᾳ. Λακέρεια πόλις Μαγνησίας. Ἑλλάνικος",
+        "id": 275,
+        "ref": "1.278"
+      },
+      "test_evidence": {
+        "actual": "Fourth city → τετάρτη κατὰ Τίγριν — Fourth, on the Tigris | Ordinal clue → τρίτη Βιθυνίας — Third, in Bithynia | Island → νῆσος — An island | Elateia variant → ἔστι καὶ Θεσπρωτίας — Also one in Thesprotia, also called Elatria with an r | Unknown → No match in these three entries. | Reset entries → 3 | Empty input → empty | Fits 960 → True | Fourth city → τετάρτη κατὰ Τίγριν — Fourth, on the Tigris | Ordinal clue → τρίτη Βιθυνίας — Third, in Bithynia | Island → νῆσος — An island | Elateia variant → ἔστι καὶ Θεσπρωτίας — Also one in Thesprotia, also called Elatria with an r | Unknown → No match in these three entries. | Reset entries → 3 | Empty input → empty | Fits 320 → True | CSP resource, connection and form violations observed → True | Browser errors → 0",
+        "assertions": [
+          {
+            "actual": "τετάρτη κατὰ Τίγριν — Fourth, on the Tigris",
+            "case": "Fourth city",
+            "expected": "τετάρτη κατὰ Τίγριν — Fourth, on the Tigris",
+            "passed": true
+          },
+          {
+            "actual": "τρίτη Βιθυνίας — Third, in Bithynia",
+            "case": "Ordinal clue",
+            "expected": "τρίτη Βιθυνίας — Third, in Bithynia",
+            "passed": true
+          },
+          {
+            "actual": "νῆσος — An island",
+            "case": "Island",
+            "expected": "νῆσος — An island",
+            "passed": true
+          },
+          {
+            "actual": "ἔστι καὶ Θεσπρωτίας — Also one in Thesprotia, also called Elatria with an r",
+            "case": "Elateia variant",
+            "expected": "ἔστι καὶ Θεσπρωτίας — Also one in Thesprotia, also called Elatria with an r",
+            "passed": true
+          },
+          {
+            "actual": "No match in these three entries.",
+            "case": "Unknown",
+            "expected": "No match in these three entries.",
+            "passed": true
+          },
+          {
+            "actual": "3",
+            "case": "Reset entries",
+            "expected": "3",
+            "passed": true
+          },
+          {
+            "actual": "empty",
+            "case": "Empty input",
+            "expected": "empty",
+            "passed": true
+          },
+          {
+            "actual": "True",
+            "case": "Fits 960",
+            "expected": "True",
+            "passed": true
+          },
+          {
+            "actual": "τετάρτη κατὰ Τίγριν — Fourth, on the Tigris",
+            "case": "Fourth city",
+            "expected": "τετάρτη κατὰ Τίγριν — Fourth, on the Tigris",
+            "passed": true
+          },
+          {
+            "actual": "τρίτη Βιθυνίας — Third, in Bithynia",
+            "case": "Ordinal clue",
+            "expected": "τρίτη Βιθυνίας — Third, in Bithynia",
+            "passed": true
+          },
+          {
+            "actual": "νῆσος — An island",
+            "case": "Island",
+            "expected": "νῆσος — An island",
+            "passed": true
+          },
+          {
+            "actual": "ἔστι καὶ Θεσπρωτίας — Also one in Thesprotia, also called Elatria with an r",
+            "case": "Elateia variant",
+            "expected": "ἔστι καὶ Θεσπρωτίας — Also one in Thesprotia, also called Elatria with an r",
+            "passed": true
+          },
+          {
+            "actual": "No match in these three entries.",
+            "case": "Unknown",
+            "expected": "No match in these three entries.",
+            "passed": true
+          },
+          {
+            "actual": "3",
+            "case": "Reset entries",
+            "expected": "3",
+            "passed": true
+          },
+          {
+            "actual": "empty",
+            "case": "Empty input",
+            "expected": "empty",
+            "passed": true
+          },
+          {
+            "actual": "True",
+            "case": "Fits 320",
+            "expected": "True",
+            "passed": true
+          },
+          {
+            "actual": "True",
+            "case": "CSP resource, connection and form violations observed",
+            "expected": "True",
+            "passed": true
+          },
+          {
+            "actual": "0",
+            "case": "Browser errors",
+            "expected": "0",
+            "passed": true
+          }
+        ],
+        "browser": "Chromium via Playwright, production srcdoc and sandbox at 960 and 320 CSS pixels",
+        "candidate_sha256": "de8cc7fc96eb482deeebc331cd6a9c7bca9c0ef25dc15f1f1f8a4e226d8969f9",
+        "expected": "Fourth city → τετάρτη κατὰ Τίγριν — Fourth, on the Tigris | Ordinal clue → τρίτη Βιθυνίας — Third, in Bithynia | Island → νῆσος — An island | Elateia variant → ἔστι καὶ Θεσπρωτίας — Also one in Thesprotia, also called Elatria with an r | Unknown → No match in these three entries. | Reset entries → 3 | Empty input → empty | Fits 960 → True | Fourth city → τετάρτη κατὰ Τίγριν — Fourth, on the Tigris | Ordinal clue → τρίτη Βιθυνίας — Third, in Bithynia | Island → νῆσος — An island | Elateia variant → ἔστι καὶ Θεσπρωτίας — Also one in Thesprotia, also called Elatria with an r | Unknown → No match in these three entries. | Reset entries → 3 | Empty input → empty | Fits 320 → True | CSP resource, connection and form violations observed → True | Browser errors → 0",
+        "harness": "import json, shutil, sys, unicodedata\nfrom generate_site import gadget_srcdoc\nfrom playwright.sync_api import sync_playwright\ndef run(bundle):\n results={'new':[],'past':[]}\n with sync_playwright() as pw:\n  browser=pw.chromium.launch(executable_path=shutil.which('chromium'))\n  ctx=browser.new_context(service_workers='block')\n  requests=[];errors=[]\n  def block(route):\n   requests.append('request')\n   route.abort()\n  ctx.route('**/*',block)\n  def mount(c,width):\n   page=ctx.new_page()\n   page.set_default_timeout(4000)\n   page.on('pageerror',lambda e:errors.append('error'))\n   page.on('console',lambda m:errors.append('console') if m.type=='error' and c!=probe else None)\n   page.set_viewport_size(dict(width=width,height=720))\n   page.set_content('<style>body{margin:0}</style><iframe class=\"gadget-frame\" style=\"width:100%;height:390px;box-sizing:border-box\" sandbox=\"allow-scripts allow-forms\"></iframe>')\n   page.locator('iframe').evaluate('(el,s)=>el.srcdoc=s',gadget_srcdoc(**c))\n   return page,page.frame_locator('iframe')\n  probe=dict(html='<form action=\"https://example.invalid/\"></form>',css='',js=\"\"\"\n  document.addEventListener('securitypolicyviolation',e=>document.body.classList.add(e.effectiveDirective));\n  new Image().src='https://example.invalid/image';\n  fetch('https://example.invalid/data').catch(()=>{});\n  document.forms[0].submit()\"\"\")\n  page,f=mount(probe,960)\n  f.locator('body.img-src.connect-src.form-action').wait_for(state='attached')\n  directives=f.locator('body').get_attribute('class').split()\n  assert not requests and not errors\n  page.close()\n  for kind,records in results.items():\n   def check(case,expected,actual):\n    actual=unicodedata.normalize('NFC',str(actual))\n    expected=unicodedata.normalize('NFC',str(expected))\n    assert expected==actual,(case,expected,actual)\n    records.append(dict(case=case,expected=expected,actual=actual,passed=True))\n   for w in [960,320]:\n    page,f=mount(bundle[kind]['candidate'],w)\n    def visible(sel):\n     loc=f.locator(sel)\n     assert loc.is_visible()\n     return loc.inner_text()\n    field=f.locator('input')\n    field.wait_for()\n    if kind=='new':\n     field.fill('Ἐπιφάνεια')\n     check('Fourth city','τετάρτη κατὰ Τίγριν — Fourth, on the Tigris',visible('li:last-child'))\n     field.fill('τριτη')\n     check('Ordinal clue','τρίτη Βιθυνίας — Third, in Bithynia',visible('li:nth-child(3)'))\n     field.fill('διομηδεια')\n     check('Island','νῆσος — An island',visible('li:nth-child(2)'))\n     f.locator('nav button').nth(1).click()\n     check('Elateia variant','ἔστι καὶ Θεσπρωτίας — Also one in Thesprotia, also called Elatria with an r',visible('li:last-child'))\n     field.fill('ξξ')\n     check('Unknown','No match in these three entries.',visible('section'))\n     f.locator('#clear').click()\n     check('Reset entries','3',f.locator('article').count())\n    else:\n     for word,answer in [('Μίλων','Μίλων'),('ιπποκων','Ἱπποκῶν'),('Αὐλών πόλις','Αὐλών'),('πυλων','Πύλων / πυλών'),('Ἀσκάλων','Ἀσκάλων')]:\n      field.fill(word)\n      f.locator('#apply').click()\n      check(word,answer,visible('#outWord'))\n     check('City exception','Barytone · longer -λων form, even though a city',visible('#chips'))\n     f.locator('#clear').click()\n     check('Clear output','—',visible('#outWord'))\n    check('Empty input','empty','empty' if not field.input_value() else 'unexpected')\n    check('Fits '+str(w),'True',f.locator('html').evaluate('e=>e.scrollWidth<=e.clientWidth'))\n    page.close()\n   check('CSP resource, connection and form violations observed','True',not requests and {'img-src','connect-src','form-action'}.issubset(directives))\n   check('Browser errors','0',len(errors))\n  browser.close()\n return results\nif __name__=='__main__':\n print(json.dumps(run(json.load(sys.stdin)),ensure_ascii=False))\n",
+        "interaction": "Search by place and ordinal, choose Elateia, try an unknown and reset.",
+        "review": {
+          "notes": "The three entries match the Greek, including Diomēdeia’s island, the Elatria variant and Epiphaneia’s numbered cities. Input filters fixed content safely. Reviewed 18 passing assertions covering visible clues, reset, both widths, browser errors and separate CSP probes.",
+          "reviewer": "efeeaebe-8ec2-4424-a4ef-27d30894148b"
+        }
+      }
+    },
+    "past": {
+      "candidate": {
+        "css": ":root{\n  --bg:#0f1220;\n  --card:#171a2b;\n  --card2:#1c2036;\n  --text:#e9ecff;\n  --muted:#b9c0ff;\n  --faint:#8d95d6;\n  --line:#2a2f52;\n  --accent:#7bdcff;\n  --accent2:#b7ff7b;\n  --warn:#ffcf7b;\n}\n*{box-sizing:border-box}\n.wrap{max-width:980px;margin:18px auto;padding:16px;color:var(--text);font:16px/1.35 system-ui,-apple-system,Segoe UI,Roboto,Arial,\"Noto Sans\",sans-serif;background:linear-gradient(180deg,#0f1220,#0b0d18)}\nh2{margin:0 0 8px;font-size:22px;letter-spacing:.2px}\n.sub{margin:0 0 14px;color:var(--muted)}\n.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}\n@media (max-width:860px){.grid{grid-template-columns:1fr}}\n.card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:14px;padding:14px}\n.card h3{margin:0 0 10px;font-size:16px;color:var(--accent)}\n.lbl{display:block;font-size:12px;color:var(--faint);margin:8px 0 6px}\n.txt{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0c0f1d;color:var(--text);font-size:18px;outline:none}\n.txt:focus{border-color:#3a427a;box-shadow:0 0 0 3px rgba(123,220,255,.12)}\n.row{display:flex;gap:10px;margin-top:8px}\n.col{flex:1}\n.sel{width:100%;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:#0c0f1d;color:var(--text)}\n.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}\n.btn{padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#0c0f1d;color:var(--text);cursor:pointer}\n.btn:hover{border-color:#3a427a}\n.btn.primary{background:rgba(123,220,255,.12);border-color:rgba(123,220,255,.35)}\n.out{border:1px dashed rgba(123,220,255,.35);border-radius:12px;padding:12px;background:rgba(123,220,255,.06)}\n.big{font-size:34px;letter-spacing:.2px;margin-bottom:6px}\n.meta{color:var(--muted);font-size:13px}\n.mini{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:10px;background:rgba(255,255,255,.02)}\n.miniHead{font-size:12px;color:var(--faint);margin-bottom:6px}\n.det{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--muted);font-size:13px;white-space:pre-wrap}\n.chips{display:flex;gap:8px;flex-wrap:wrap}\n.chip{padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:#0c0f1d;font-size:14px}\n.chip b{color:var(--accent2)}\n.help{margin-top:10px}\n.help summary{cursor:pointer;color:var(--warn)}\n.helpBody{margin-top:8px;color:var(--muted)}\n.helpBody ul, .helpBody ol{margin:8px 0 0 18px}\n.ex{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--text)}\n.note{color:var(--faint)}\n.snips{display:flex;gap:8px;flex-wrap:wrap}\n.pill{padding:7px 10px;border-radius:999px;border:1px solid var(--line);background:#0c0f1d;color:var(--text);cursor:pointer}\n.pill:hover{border-color:#3a427a}\n.foot{margin-top:12px;color:var(--faint);font-size:13px}\n.card{min-width:0;overflow-wrap:anywhere}.btns{flex-wrap:wrap}.txt{min-width:0;max-width:100%}.det{white-space:pre-wrap}",
+        "html": "<div class=\"wrap\">\n  <h2>Where does the accent fall?</h2>\n<p class=\"sub\">Compare examples in -κων and -λων from 1.30. A barytone has its accent before the final syllable. Compare the proper name Πύλων with local πυλών.</p><div class=\"grid\">\n    <section class=\"card\">\n      <h3>1) Input</h3>\n      <label class=\"lbl\" for=\"in\">Greek word / phrase</label>\n      <input id=\"in\" class=\"txt\" type=\"text\" spellcheck=\"false\" placeholder=\"e.g. αὐλων, πυλων, μιλων, Ἱπποκῶν, Ἀσκάλων\" />\n\n      <div class=\"btns\">\n        <button id=\"apply\" class=\"btn primary\">Accent it</button>\n        <button id=\"clear\" class=\"btn\">Clear</button>\n        <button id=\"random\" class=\"btn\">Try an example</button>\n      </div>\n\n      </section><section class=\"card\">\n      <h3>2) Output</h3>\n      <div class=\"out\">\n        <div class=\"big\" id=\"outWord\">—</div>\n        <div class=\"meta\" id=\"outMeta\">Type something ending in -κων or -λων (or a phrase containing one).</div>\n      </div>\n\n      <div class=\"mini\">\n        <div class=\"miniHead\">Ending detector</div>\n        <div id=\"det\" class=\"det\">—</div>\n      </div>\n\n      <div class=\"mini\">\n        <div class=\"miniHead\">Accent class</div><div id=\"chips\"></div></div></section></div><section class=\"card\">\n    <h3>3) Passage snippets (for play)</h3>\n    <div class=\"snips\">\n      <button class=\"pill\" data-snip=\"Ἱπποκῶν\">Ἱπποκῶν</button>\n      <button class=\"pill\" data-snip=\"Λαοκῶν\">Λαοκῶν</button>\n      <button class=\"pill\" data-snip=\"γυναικών\">γυναικών</button>\n      <button class=\"pill\" data-snip=\"Τριάκων\">Τριάκων</button>\n      <button class=\"pill\" data-snip=\"Μίλων\">Μίλων</button>\n      <button class=\"pill\" data-snip=\"αὐλών\">αὐλών</button>\n      <button class=\"pill\" data-snip=\"Αὐλών πόλις\">Αὐλών πόλις</button>\n      <button class=\"pill\" data-snip=\"Ἀσκάλων\">Ἀσκάλων</button>\n    </div>\n  </section>\n\n  <p>Try unaccented Greek. The last matching ending is checked against selected passage examples. Unknown words are left unclassified.</p></div>",
+        "js": "const $=s=>document.querySelector(s), field=$('#in');\nconst groups=[\n['Final circumflex','Ἱπποκῶν Λαοκῶν Καλλικῶν Δηϊκῶν Ἀθηνακῶν'],\n['Final acute · local sense','χαρακών ἀνθρακών φαρμακών γυναικών Ἑλικών πυλών αὐλών Αὐλών μυλών Βελών'],\n['Barytone · non-local','Τριάκων σαλάκων Αἰολοσίκων Μίλων Σόλων Χίλων Φίλων Γέλων'],\n['Barytone · longer -λων form, even though a city','Ἀσκάλων']];\nconst key=s=>s.normalize('NFD').replace(/\\p{M}/gu,'').toLowerCase();\nfunction update(){\n const tokens=field.value.normalize('NFC').match(/[\\p{Script=Greek}\\p{M}]+/gu)||[];\n const t=tokens.reverse().find(w=>/[κλ]ων$/.test(key(w)));\n let word='—', info=t?'Outside this selection.':'Enter a form in -κων or -λων.', tag='—';\n if(t){\n for(const [label,list] of groups){\n const matches=list.split(' ').filter(x=>key(x)===key(t));\n if(matches.length){\n word=matches.find(x=>x[0]===x[0].toUpperCase() && t[0]===t[0].toUpperCase())||matches[0];\n tag=label;info='Passage example';break;\n }}\n if(key(t)==='πυλων'){\n word='Πύλων / πυλών';tag='Barytone / final acute';info='Proper name / local sense';\n }}\n $('#outWord').textContent=word;$('#outMeta').textContent=info;\n $('#det').textContent=t?'-'+key(t).slice(-3):'—';$('#chips').textContent=tag;\n}\nconst pills=[...document.querySelectorAll('.pill')];\nfor(const p of pills)p.onclick=()=>{field.value=p.dataset.snip;update()};\n$('#random').onclick=()=>pills[Math.floor(Math.random()*pills.length)].click();\n$('#apply').onclick=update;field.oninput=update;\n$('#clear').onclick=()=>{field.value='';update();field.focus()};update();"
+      },
+      "original": {
+        "english_translation": "Ἱπποκῶν, Λαοκῶν, Καλλικῶν, Δηϊκῶν (the one of Heracles), and Ἀθηνακῶν (the one who wrote the Samothracian matters) are circumflexed. But those not declined and accented in this way, and having the penult with α, are accented with an acute, if they are more local in sense, e.g. χαρακών, ἀνθρακών, φαρμακών (the dye-works). Such too is γυναικών, Ἑλικών, as being local. But Τριάκων, σαλάκων, and Αἰολοσίκων are correctly given a grave accent; for they are not local.\n\nDisyllables in -λων are given a grave accent when they are not local, e.g. δόλων and Δόλων, Φίλων, Γέλων (of Aetna and of Himera), from whom comes Γέλα, a city of Sicily, as Proxenus says in the first book of his work On Sicilian Passes, and Hellanicus; Μόλων, Πέλλων, Χέλλων—Callimachus: «δημεχθέα Χέλλωνα»—Τρέλλων (the name in Sophron), Θάλλων (a proper name of a dog in Xenophon), Σίλλων (Epicharmus in the Choreutae), Κάλλων (the athlete, by way of diminutive). Βούλων, from whom Βοῦλις, a city of Phocis; Ὕβλων, who is also Ὕβλος, founder of the city Ὕβλη; Μίλων, Χίλων, Σόλων, Μέλων, Μήλων (Heracles), κήλων, Κύλων, Πύλων (the proper name), τίλων, βρίλων (the bath-attendant). But πυλών and αὐλών and μυλών, as being local, are accented with an acute. Likewise Αὐλών, a city of Laconia, one of the hundred; a second city of Arcadia; a third city of Crete, or a place; there is also a place in Arabia; and there is also an Αὐλών which the Crotoniates colonized, which was named Caulonia—and Βελών, a city and a river in Baetica of Spain.\n\nWords ending in -λων with more than two syllables are given a grave accent when they are not περιεκτικά: Ἀσκάλων, a city of Syria near Judaea. Xanthus in the fourth book of his Lydian History says that Tantalus and Ascalus were sons of Hymenaeus; and that Ascalus, having been chosen as general by Akiamus, king of the Lydians, to…",
+        "gadget_css": ":root{\n  --bg:#0f1220;\n  --card:#171a2b;\n  --card2:#1c2036;\n  --text:#e9ecff;\n  --muted:#b9c0ff;\n  --faint:#8d95d6;\n  --line:#2a2f52;\n  --accent:#7bdcff;\n  --accent2:#b7ff7b;\n  --warn:#ffcf7b;\n}\n*{box-sizing:border-box}\n.wrap{max-width:980px;margin:18px auto;padding:16px;color:var(--text);font:16px/1.35 system-ui,-apple-system,Segoe UI,Roboto,Arial,\"Noto Sans\",sans-serif;background:linear-gradient(180deg,#0f1220,#0b0d18)}\nh2{margin:0 0 8px;font-size:22px;letter-spacing:.2px}\n.sub{margin:0 0 14px;color:var(--muted)}\n.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}\n@media (max-width:860px){.grid{grid-template-columns:1fr}}\n.card{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:14px;padding:14px}\n.card h3{margin:0 0 10px;font-size:16px;color:var(--accent)}\n.lbl{display:block;font-size:12px;color:var(--faint);margin:8px 0 6px}\n.txt{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0c0f1d;color:var(--text);font-size:18px;outline:none}\n.txt:focus{border-color:#3a427a;box-shadow:0 0 0 3px rgba(123,220,255,.12)}\n.row{display:flex;gap:10px;margin-top:8px}\n.col{flex:1}\n.sel{width:100%;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:#0c0f1d;color:var(--text)}\n.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}\n.btn{padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#0c0f1d;color:var(--text);cursor:pointer}\n.btn:hover{border-color:#3a427a}\n.btn.primary{background:rgba(123,220,255,.12);border-color:rgba(123,220,255,.35)}\n.out{border:1px dashed rgba(123,220,255,.35);border-radius:12px;padding:12px;background:rgba(123,220,255,.06)}\n.big{font-size:34px;letter-spacing:.2px;margin-bottom:6px}\n.meta{color:var(--muted);font-size:13px}\n.mini{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:10px;background:rgba(255,255,255,.02)}\n.miniHead{font-size:12px;color:var(--faint);margin-bottom:6px}\n.det{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--muted);font-size:13px;white-space:pre-wrap}\n.chips{display:flex;gap:8px;flex-wrap:wrap}\n.chip{padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:#0c0f1d;font-size:14px}\n.chip b{color:var(--accent2)}\n.help{margin-top:10px}\n.help summary{cursor:pointer;color:var(--warn)}\n.helpBody{margin-top:8px;color:var(--muted)}\n.helpBody ul, .helpBody ol{margin:8px 0 0 18px}\n.ex{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--text)}\n.note{color:var(--faint)}\n.snips{display:flex;gap:8px;flex-wrap:wrap}\n.pill{padding:7px 10px;border-radius:999px;border:1px solid var(--line);background:#0c0f1d;color:var(--text);cursor:pointer}\n.pill:hover{border-color:#3a427a}\n.foot{margin-top:12px;color:var(--faint);font-size:13px}",
+        "gadget_html": "<div class=\"wrap\">\n  <h2>Herodian Accent Toy: -κων / -λων (local vs. not)</h2>\n  <p class=\"sub\">Type a Greek word (or short phrase). The toy tries to apply a <b>playful</b> version of Herodian’s rule in this passage: some forms in <b>-κων</b> and <b>-λων</b> tend to be <i>acute</i> when “local/place-like”, otherwise “barytone” (shown here with a <i>grave</i> on the last vowel). It also highlights endings and gives a tiny explanation.</p>\n\n  <div class=\"grid\">\n    <section class=\"card\">\n      <h3>1) Input</h3>\n      <label class=\"lbl\" for=\"in\">Greek word / phrase</label>\n      <input id=\"in\" class=\"txt\" type=\"text\" spellcheck=\"false\" placeholder=\"e.g. αὐλων, πυλων, μιλων, Ἱπποκῶν, Ἀσκάλων\" />\n\n      <div class=\"row\">\n        <div class=\"col\">\n          <label class=\"lbl\" for=\"mode\">Heuristic</label>\n          <select id=\"mode\" class=\"sel\">\n            <option value=\"auto\" selected>Auto (guess “local”)</option>\n            <option value=\"local\">Force LOCAL → acute</option>\n            <option value=\"nonlocal\">Force NOT local → grave/barytone</option>\n          </select>\n        </div>\n        <div class=\"col\">\n          <label class=\"lbl\" for=\"dial\">Accent style</label>\n          <select id=\"dial\" class=\"sel\">\n            <option value=\"poly\" selected>Polytonic (ά/ὰ/ᾶ)</option>\n            <option value=\"mono\">Monotonic (ά only)</option>\n          </select>\n        </div>\n      </div>\n\n      <div class=\"btns\">\n        <button id=\"apply\" class=\"btn primary\">Accent it</button>\n        <button id=\"clear\" class=\"btn\">Clear</button>\n        <button id=\"random\" class=\"btn\">Try an example</button>\n      </div>\n\n      <details class=\"help\">\n        <summary>What does “local” mean here?</summary>\n        <div class=\"helpBody\">\n          <p>In this passage Herodian contrasts words that are <b>topical / place-like</b> (τοπικώτερα) with those that are not. This gadget can’t truly know semantics, so it uses a few hints:</p>\n          <ul>\n            <li>If the word is in the built-in example list (e.g. <span class=\"ex\">αὐλών</span>, <span class=\"ex\">πυλών</span>, <span class=\"ex\">μυλών</span>), it follows that.</li>\n            <li>If you type a phrase like <span class=\"ex\">Αὐλών πόλις</span> or include <span class=\"ex\">πόλις</span>/<span class=\"ex\">τόπος</span>, it guesses “local”.</li>\n            <li>Otherwise it defaults to “not local”.</li>\n          </ul>\n        </div>\n      </details>\n    </section>\n\n    <section class=\"card\">\n      <h3>2) Output</h3>\n      <div class=\"out\">\n        <div class=\"big\" id=\"outWord\">—</div>\n        <div class=\"meta\" id=\"outMeta\">Type something ending in -κων or -λων (or a phrase containing one).</div>\n      </div>\n\n      <div class=\"mini\">\n        <div class=\"miniHead\">Ending detector</div>\n        <div id=\"det\" class=\"det\">—</div>\n      </div>\n\n      <div class=\"mini\">\n        <div class=\"miniHead\">Accent preview (last vowel)</div>\n        <div class=\"chips\" id=\"chips\"></div>\n      </div>\n\n      <details class=\"help\" open>\n        <summary>How the toy accents</summary>\n        <div class=\"helpBody\">\n          <ol>\n            <li>Find the <b>last word</b> in your input that ends in <b>-κων</b> or <b>-λων</b> (ignoring punctuation).</li>\n            <li>If “local” → put an <b>acute</b> on the last vowel (e.g. <span class=\"ex\">αὐλών</span>).</li>\n            <li>If “not local” → show a <b>grave</b> on the last vowel (barytone in running text), e.g. <span class=\"ex\">Μίλων</span> → <span class=\"ex\">Μίλὼν</span> (toy output).</li>\n          </ol>\n          <p class=\"note\">Note: real accentuation is more subtle (quantity, enclitics, citation form, etc.). This is a <i>learning toy</i> keyed to the passage’s contrast.</p>\n        </div>\n      </details>\n    </section>\n  </div>\n\n  <section class=\"card\">\n    <h3>3) Passage snippets (for play)</h3>\n    <div class=\"snips\">\n      <button class=\"pill\" data-snip=\"Ἱπποκῶν\">Ἱπποκῶν</button>\n      <button class=\"pill\" data-snip=\"Λαοκῶν\">Λαοκῶν</button>\n      <button class=\"pill\" data-snip=\"γυναικών\">γυναικών</button>\n      <button class=\"pill\" data-snip=\"Τριάκων\">Τριάκων</button>\n      <button class=\"pill\" data-snip=\"Μίλων\">Μίλων</button>\n      <button class=\"pill\" data-snip=\"αὐλών\">αὐλών</button>\n      <button class=\"pill\" data-snip=\"Αὐλών πόλις\">Αὐλών πόλις</button>\n      <button class=\"pill\" data-snip=\"Ἀσκάλων\">Ἀσκάλων</button>\n    </div>\n  </section>\n\n  <footer class=\"foot\">\n    <div><b>Tip:</b> You can type without accents (e.g. <span class=\"ex\">aulon</span> won’t work, but <span class=\"ex\">αυλων</span> will). The toy adds an accent to the <b>last vowel</b> only.</div>\n  </footer>\n</div>",
+        "gadget_js": "const $ = (s)=>document.querySelector(s);\nconst inEl = $('#in');\nconst outWord = $('#outWord');\nconst outMeta = $('#outMeta');\nconst det = $('#det');\nconst chips = $('#chips');\nconst modeEl = $('#mode');\nconst dialEl = $('#dial');\n\n// A few examples from the passage, tagged as local/nonlocal for the toy.\nconst lex = new Map([\n  ['αὐλων','local'], ['αὐλών','local'], ['Αὐλών','local'],\n  ['πυλων','local'], ['πυλών','local'],\n  ['μυλων','local'], ['μυλών','local'],\n  ['Ἀσκάλων','local'], ['Ασκαλων','local'], ['ασκαλων','local'],\n  ['Μίλων','nonlocal'], ['Μιλων','nonlocal'], ['μιλων','nonlocal'],\n  ['Σόλων','nonlocal'], ['Σολων','nonlocal'], ['σολων','nonlocal'],\n  ['Χίλων','nonlocal'], ['Χιλων','nonlocal'], ['χιλων','nonlocal'],\n  ['Ἱπποκῶν','nonlocal'], ['Λαοκῶν','nonlocal'], ['Καλλικῶν','nonlocal'], ['Δηϊκῶν','nonlocal'],\n  ['γυναικών','local'], ['Ἑλικών','local'],\n  ['Τριάκων','nonlocal'], ['σαλάκων','nonlocal'], ['Αἰολοσίκων','nonlocal']\n]);\n\nconst punctRE = /[··.,;:!?()\\[\\]{}«»“”\"'’—–…]/g;\n\nfunction stripPunct(s){return s.replace(punctRE,' ').replace(/\\s+/g,' ').trim();}\n\nfunction lastTargetToken(input){\n  const clean = stripPunct(input);\n  if(!clean) return null;\n  const toks = clean.split(' ');\n  // find last token that ends with κων/λων (with or without accents)\n  for(let i=toks.length-1;i>=0;i--){\n    const t = toks[i];\n    const bare = removeDiacritics(t);\n    if(bare.endsWith('κων') || bare.endsWith('λων')) return t;\n  }\n  return null;\n}\n\n// Remove Greek combining marks + precomposed tonos/varia/perispomeni by NFD stripping.\nfunction removeDiacritics(s){\n  return s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').normalize('NFC');\n}\n\nfunction isGreekVowel(ch){\n  const b = removeDiacritics(ch);\n  return 'αεηιουωΑΕΗΙΟΥΩ'.includes(b);\n}\n\nfunction findLastVowelIndex(word){\n  // iterate codepoints\n  const arr = Array.from(word);\n  for(let i=arr.length-1;i>=0;i--){\n    if(isGreekVowel(arr[i])) return i;\n  }\n  return -1;\n}\n\nfunction applyAccentToVowel(vowelChar, accent, style){\n  // accent: 'acute' | 'grave' | 'circ'\n  // style: 'poly' | 'mono'\n  const base = removeDiacritics(vowelChar);\n  const isUpper = base === base.toUpperCase() && base !== base.toLowerCase();\n\n  // combining marks\n  const COMB = {\n    acute: '\\u0301',\n    grave: '\\u0300',\n    circ:  '\\u0342'\n  };\n\n  let mark = COMB[accent];\n  if(style === 'mono'){\n    // monotonic: only tonos (acute). For \"grave\" and \"circ\" we still show acute.\n    mark = COMB.acute;\n  }\n\n  // Preserve existing diaeresis if present (ϊ/ϋ/ΐ/ΰ etc.) by decomposing and reassembling.\n  const nfd = vowelChar.normalize('NFD');\n  const hasDia = nfd.includes('\\u0308');\n  const dia = hasDia ? '\\u0308' : '';\n\n  // Build: base + diaeresis (if any) + accent mark\n  const out = (base + dia + mark).normalize('NFC');\n  // Keep original case\n  return isUpper ? out.toUpperCase() : out;\n}\n\nfunction accentWord(word, localness, style){\n  const arr = Array.from(word);\n  const vi = findLastVowelIndex(word);\n  if(vi < 0) return {word, changed:false, why:'No vowel found.'};\n\n  const accent = (localness === 'local') ? 'acute' : 'grave';\n  arr[vi] = applyAccentToVowel(arr[vi], accent, style);\n  return {word: arr.join(''), changed:true, accent};\n}\n\nfunction guessLocalness(input, token){\n  const mode = modeEl.value;\n  if(mode === 'local') return {localness:'local', reason:'Forced LOCAL by you.'};\n  if(mode === 'nonlocal') return {localness:'nonlocal', reason:'Forced NOT local by you.'};\n\n  // auto\n  if(lex.has(token)){\n    const v = lex.get(token);\n    return {localness:v, reason:`Found in toy list as ${v.toUpperCase()}.`};\n  }\n  const bareTok = removeDiacritics(token);\n  if(lex.has(bareTok)){\n    const v = lex.get(bareTok);\n    return {localness:v, reason:`Matched toy list (ignoring accents) as ${v.toUpperCase()}.`};\n  }\n\n  const clean = stripPunct(input);\n  if(/\\b(πόλις|πολις|τόπος|τοπος)\\b/.test(clean)){\n    return {localness:'local', reason:'Phrase contains πόλις/τόπος → guessed LOCAL.'};\n  }\n\n  // weak heuristic: if token ends -λων and looks like a place-name in -ων with omega in last syllable in input, guess local\n  if(/[ώώῶ]/.test(token) && removeDiacritics(token).endsWith('λων')){\n    return {localness:'local', reason:'Has ω-accented ending and -λων → guessed LOCAL (toy heuristic).'};\n  }\n\n  return {localness:'nonlocal', reason:'Default guess: NOT local.'};\n}\n\nfunction renderChips(token, localness, style){\n  chips.innerHTML = '';\n  const vi = findLastVowelIndex(token);\n  const arr = Array.from(token);\n  const v = vi>=0 ? arr[vi] : '';\n  const base = v ? removeDiacritics(v) : '';\n\n  const acute = v ? applyAccentToVowel(v,'acute',style) : '';\n  const grave = v ? applyAccentToVowel(v,'grave',style) : '';\n  const circ  = v ? applyAccentToVowel(v,'circ',style) : '';\n\n  const mk = (label, val, on)=>{\n    const d = document.createElement('div');\n    d.className = 'chip';\n    d.innerHTML = `${label}: <b>${val || '—'}</b>` + (on? ' ✓':'' );\n    chips.appendChild(d);\n  };\n  mk('base', base, false);\n  mk('acute', acute, localness==='local');\n  mk('grave', grave, localness!=='local' && style==='poly');\n  mk('circ', circ, false);\n}\n\nfunction update(){\n  const input = inEl.value;\n  const token = lastTargetToken(input);\n  const style = dialEl.value;\n\n  if(!token){\n    outWord.textContent = '—';\n    outMeta.textContent = 'Type something ending in -κων or -λων (or a phrase containing one).';\n    det.textContent = 'No target token found.';\n    chips.innerHTML = '';\n    return;\n  }\n\n  const bare = removeDiacritics(token);\n  const ending = bare.endsWith('κων') ? '-κων' : (bare.endsWith('λων') ? '-λων' : '—');\n\n  const {localness, reason} = guessLocalness(input, token);\n  const acc = accentWord(token, localness, style);\n\n  outWord.textContent = acc.word;\n  outMeta.textContent = `${localness === 'local' ? 'LOCAL → acute on last vowel' : 'NOT local → grave (toy barytone) on last vowel'} · ${reason}`;\n\n  det.textContent = [\n    `token: ${token}`,\n    `token (no diacritics): ${bare}`,\n    `ending: ${ending}`,\n    `rule applied: ${localness}`\n  ].join('\\n');\n\n  renderChips(token, localness, style);\n}\n\n$('#apply').addEventListener('click', update);\n$('#clear').addEventListener('click', ()=>{inEl.value=''; update(); inEl.focus();});\n\nconst examples = [\n  'Μίλων',\n  'αυλων',\n  'Αὐλών πόλις',\n  'πυλων',\n  'Ἱπποκῶν',\n  'Ἀσκάλων',\n  'Τριάκων',\n  'γυναικών'\n];\n$('#random').addEventListener('click', ()=>{\n  const ex = examples[Math.floor(Math.random()*examples.length)];\n  inEl.value = ex;\n  update();\n});\n\ndocument.querySelectorAll('.pill').forEach(b=>{\n  b.addEventListener('click', ()=>{\n    inEl.value = b.dataset.snip;\n    update();\n    inEl.focus();\n  });\n});\n\ninEl.addEventListener('keydown', (e)=>{ if(e.key==='Enter') update(); });\nmodeEl.addEventListener('change', update);\ndialEl.addEventListener('change', update);\n\nupdate();",
+        "greek_text": "περισπᾶται, Ἱπποκῶν, Λαοκῶν, Καλλικῶν, Δηϊκῶν ὁ Ἠρακλέους, Ἀθηνακῶν ὁ τὰ Σαμοθρᾴκια γράψας. τὰ μέντοι μὴ οὕτως κλινόμενα καὶ παραληγόμενα τῷ 'α' ὀξύνεται, εἴ ἐστι τοπικώτερα οἷον χαρακών, ἀνθρακών, φαρμακών τὸ βαφεῖον. τοιοῦτο καὶ τὸ γυναικών, Ἑλικών, ὡς τοπικόν. τὸ μέντοι Τριάκων, σαλάκων καὶ Αἰολοσίκων ὑγιῶς βαρύνεται. οὐ γάρ εἰσι τοπικά. Τὰ εἰς 'λων' δισύλλαβα βαρύνονται μὴ ὄντα τοπικὰ οἷον δόλων καὶ Δόλων, Φίλων, Γέλων ὁ Αἴτνης καὶ Ἱμέρου, ἀφ´ οὗ Γέλα πόλις Σικελίας, ὡς Πρόξενος ἐν πρώτῃ τῶν περὶ πόρων Σικελικῶν καὶ Ἑλλάνικος. Μόλων, Πέλλων, Χέλλων Καλλίμαχος «δημεχθέα Χέλλωνα», Τρέλλων, παρὰ Σώφρονι τὸ ὄνομα, Θάλλων ὄνομα κύριον κυνὸς παρὰ Ξενοφῶντι, Σίλλων Ἐπίχαρμος Χορευταῖς, Κάλλων ὁ ἀθλητὴς κατὰ ὑποκορισμόν. Βούλων, ἀφ´ οὗ Βοῦλις πόλις Φωκίδος, Ὕβλων, ὃς καὶ Ὕβλος, οἰκιστὴς Ὕβλης πόλεως, Μίλων, Χίλων, Σόλων, Μέλων, Μήλων ὁ Ἡρακλῆς, κήλων, Κύλων, Πύλων τὸ κύριον, τίλων, βρίλων ὁ βαλανεύς. τὸ δὲ πυλών καὶ αὐλών καὶ μυλών ὡς τοπικὰ ὀξύνονται. ὁμοίως καὶ Αὐλών πόλις Λακωνικῆς, μία τῶν ἑκατόν. δευτέρα πόλις Ἀρκαδίας. τρίτη πόλις Κρήτης ἢ τόπος. ἔστι καὶ τόπος Ἀραβίας. ἔστι καὶ Αὐλών ὃν ἐπόλισαν Κροτωνιᾶται, ἥτις ὠνομάσθη Καυλωνία—καὶ Βελών πόλις καὶ ποταμὸς ἐν τῇ Βαιτίκῃ τῆς Ἱσπανίας. Τὰ εἰς 'λων' λήγοντα ὑπὲρ δύο συλλαβὰς βαρύνονται μὴ ὄντα περιεκτικά, Ἀσκάλων πόλις Συρίας πρὸς τῇ Ἰουδαίᾳ Ξάνθος ἐν τετάρτῃ Λυδιακῶν φησιν ὅτι Τάνταλος καὶ Ἄσκαλος παῖδες Ὑμεναίου. τὸν δὲ Ἄσκαλον ὑπὸ Ἀκιαμοῦ τοῦ Λυδῶν βασιλέως αἱρεθέντα στρατηγὸν εἰς",
+        "id": 27,
+        "ref": "1.30"
+      },
+      "test_evidence": {
+        "actual": "Μίλων → Μίλων | ιπποκων → Ἱπποκῶν | Αὐλών πόλις → Αὐλών | πυλων → Πύλων / πυλών | Ἀσκάλων → Ἀσκάλων | City exception → Barytone · longer -λων form, even though a city | Clear output → — | Empty input → empty | Fits 960 → True | Μίλων → Μίλων | ιπποκων → Ἱπποκῶν | Αὐλών πόλις → Αὐλών | πυλων → Πύλων / πυλών | Ἀσκάλων → Ἀσκάλων | City exception → Barytone · longer -λων form, even though a city | Clear output → — | Empty input → empty | Fits 320 → True | CSP resource, connection and form violations observed → True | Browser errors → 0",
+        "assertions": [
+          {
+            "actual": "Μίλων",
+            "case": "Μίλων",
+            "expected": "Μίλων",
+            "passed": true
+          },
+          {
+            "actual": "Ἱπποκῶν",
+            "case": "ιπποκων",
+            "expected": "Ἱπποκῶν",
+            "passed": true
+          },
+          {
+            "actual": "Αὐλών",
+            "case": "Αὐλών πόλις",
+            "expected": "Αὐλών",
+            "passed": true
+          },
+          {
+            "actual": "Πύλων / πυλών",
+            "case": "πυλων",
+            "expected": "Πύλων / πυλών",
+            "passed": true
+          },
+          {
+            "actual": "Ἀσκάλων",
+            "case": "Ἀσκάλων",
+            "expected": "Ἀσκάλων",
+            "passed": true
+          },
+          {
+            "actual": "Barytone · longer -λων form, even though a city",
+            "case": "City exception",
+            "expected": "Barytone · longer -λων form, even though a city",
+            "passed": true
+          },
+          {
+            "actual": "—",
+            "case": "Clear output",
+            "expected": "—",
+            "passed": true
+          },
+          {
+            "actual": "empty",
+            "case": "Empty input",
+            "expected": "empty",
+            "passed": true
+          },
+          {
+            "actual": "True",
+            "case": "Fits 960",
+            "expected": "True",
+            "passed": true
+          },
+          {
+            "actual": "Μίλων",
+            "case": "Μίλων",
+            "expected": "Μίλων",
+            "passed": true
+          },
+          {
+            "actual": "Ἱπποκῶν",
+            "case": "ιπποκων",
+            "expected": "Ἱπποκῶν",
+            "passed": true
+          },
+          {
+            "actual": "Αὐλών",
+            "case": "Αὐλών πόλις",
+            "expected": "Αὐλών",
+            "passed": true
+          },
+          {
+            "actual": "Πύλων / πυλών",
+            "case": "πυλων",
+            "expected": "Πύλων / πυλών",
+            "passed": true
+          },
+          {
+            "actual": "Ἀσκάλων",
+            "case": "Ἀσκάλων",
+            "expected": "Ἀσκάλων",
+            "passed": true
+          },
+          {
+            "actual": "Barytone · longer -λων form, even though a city",
+            "case": "City exception",
+            "expected": "Barytone · longer -λων form, even though a city",
+            "passed": true
+          },
+          {
+            "actual": "—",
+            "case": "Clear output",
+            "expected": "—",
+            "passed": true
+          },
+          {
+            "actual": "empty",
+            "case": "Empty input",
+            "expected": "empty",
+            "passed": true
+          },
+          {
+            "actual": "True",
+            "case": "Fits 320",
+            "expected": "True",
+            "passed": true
+          },
+          {
+            "actual": "True",
+            "case": "CSP resource, connection and form violations observed",
+            "expected": "True",
+            "passed": true
+          },
+          {
+            "actual": "0",
+            "case": "Browser errors",
+            "expected": "0",
+            "passed": true
+          }
+        ],
+        "browser": "Chromium via Playwright, production srcdoc and sandbox at 960 and 320 CSS pixels",
+        "candidate_sha256": "20715eabaf50fe4651cb624c2c982de47e5cd8bf504dd74add86962e87a097c0",
+        "expected": "Μίλων → Μίλων | ιπποκων → Ἱπποκῶν | Αὐλών πόλις → Αὐλών | πυλων → Πύλων / πυλών | Ἀσκάλων → Ἀσκάλων | City exception → Barytone · longer -λων form, even though a city | Clear output → — | Empty input → empty | Fits 960 → True | Μίλων → Μίλων | ιπποκων → Ἱπποκῶν | Αὐλών πόλις → Αὐλών | πυλων → Πύλων / πυλών | Ἀσκάλων → Ἀσκάλων | City exception → Barytone · longer -λων form, even though a city | Clear output → — | Empty input → empty | Fits 320 → True | CSP resource, connection and form violations observed → True | Browser errors → 0",
+        "harness": "import json, shutil, sys, unicodedata\nfrom generate_site import gadget_srcdoc\nfrom playwright.sync_api import sync_playwright\ndef run(bundle):\n results={'new':[],'past':[]}\n with sync_playwright() as pw:\n  browser=pw.chromium.launch(executable_path=shutil.which('chromium'))\n  ctx=browser.new_context(service_workers='block')\n  requests=[];errors=[]\n  def block(route):\n   requests.append('request')\n   route.abort()\n  ctx.route('**/*',block)\n  def mount(c,width):\n   page=ctx.new_page()\n   page.set_default_timeout(4000)\n   page.on('pageerror',lambda e:errors.append('error'))\n   page.on('console',lambda m:errors.append('console') if m.type=='error' and c!=probe else None)\n   page.set_viewport_size(dict(width=width,height=720))\n   page.set_content('<style>body{margin:0}</style><iframe class=\"gadget-frame\" style=\"width:100%;height:390px;box-sizing:border-box\" sandbox=\"allow-scripts allow-forms\"></iframe>')\n   page.locator('iframe').evaluate('(el,s)=>el.srcdoc=s',gadget_srcdoc(**c))\n   return page,page.frame_locator('iframe')\n  probe=dict(html='<form action=\"https://example.invalid/\"></form>',css='',js=\"\"\"\n  document.addEventListener('securitypolicyviolation',e=>document.body.classList.add(e.effectiveDirective));\n  new Image().src='https://example.invalid/image';\n  fetch('https://example.invalid/data').catch(()=>{});\n  document.forms[0].submit()\"\"\")\n  page,f=mount(probe,960)\n  f.locator('body.img-src.connect-src.form-action').wait_for(state='attached')\n  directives=f.locator('body').get_attribute('class').split()\n  assert not requests and not errors\n  page.close()\n  for kind,records in results.items():\n   def check(case,expected,actual):\n    actual=unicodedata.normalize('NFC',str(actual))\n    expected=unicodedata.normalize('NFC',str(expected))\n    assert expected==actual,(case,expected,actual)\n    records.append(dict(case=case,expected=expected,actual=actual,passed=True))\n   for w in [960,320]:\n    page,f=mount(bundle[kind]['candidate'],w)\n    def visible(sel):\n     loc=f.locator(sel)\n     assert loc.is_visible()\n     return loc.inner_text()\n    field=f.locator('input')\n    field.wait_for()\n    if kind=='new':\n     field.fill('Ἐπιφάνεια')\n     check('Fourth city','τετάρτη κατὰ Τίγριν — Fourth, on the Tigris',visible('li:last-child'))\n     field.fill('τριτη')\n     check('Ordinal clue','τρίτη Βιθυνίας — Third, in Bithynia',visible('li:nth-child(3)'))\n     field.fill('διομηδεια')\n     check('Island','νῆσος — An island',visible('li:nth-child(2)'))\n     f.locator('nav button').nth(1).click()\n     check('Elateia variant','ἔστι καὶ Θεσπρωτίας — Also one in Thesprotia, also called Elatria with an r',visible('li:last-child'))\n     field.fill('ξξ')\n     check('Unknown','No match in these three entries.',visible('section'))\n     f.locator('#clear').click()\n     check('Reset entries','3',f.locator('article').count())\n    else:\n     for word,answer in [('Μίλων','Μίλων'),('ιπποκων','Ἱπποκῶν'),('Αὐλών πόλις','Αὐλών'),('πυλων','Πύλων / πυλών'),('Ἀσκάλων','Ἀσκάλων')]:\n      field.fill(word)\n      f.locator('#apply').click()\n      check(word,answer,visible('#outWord'))\n     check('City exception','Barytone · longer -λων form, even though a city',visible('#chips'))\n     f.locator('#clear').click()\n     check('Clear output','—',visible('#outWord'))\n    check('Empty input','empty','empty' if not field.input_value() else 'unexpected')\n    check('Fits '+str(w),'True',f.locator('html').evaluate('e=>e.scrollWidth<=e.clientWidth'))\n    page.close()\n   check('CSP resource, connection and form violations observed','True',not requests and {'img-src','connect-src','form-action'}.issubset(directives))\n   check('Browser errors','0',len(errors))\n  browser.close()\n return results\nif __name__=='__main__':\n print(json.dumps(run(json.load(sys.stdin)),ensure_ascii=False))\n",
+        "interaction": "Apply passage forms, unaccented Greek, a city phrase and ambiguous πυλων, then clear.",
+        "review": {
+          "notes": "The repair preserves Μίλων, Ἱπποκῶν and Ἀσκάλων and distinguishes Πύλων from πυλών as the passage does. Output uses text-only updates. Reviewed 20 passing assertions covering accent forms, reset, both widths, browser errors and separate CSP probes.",
+          "reviewer": "efeeaebe-8ec2-4424-a4ef-27d30894148b"
+        }
+      }
+    }
+  }
 }
