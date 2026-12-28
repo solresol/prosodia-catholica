@@ -37,5 +37,259 @@
       }
     }
   },
-  "result": null
+  "result": {
+    "day": "2026-12-28",
+    "new": {
+      "candidate": {
+        "css": "*{box-sizing:border-box}body{margin:0;background:#fcf7ea;color:#203736;font:16px/1.5 system-ui}main{max-width:44rem;margin:auto;padding:1rem}small,label{font-weight:bold;letter-spacing:.08em;color:#386563}h1,h2{font: bold 1.8rem Georgia,serif;margin:.4rem 0}div,nav{display:flex;gap:.45rem;margin:.5rem 0 1rem}nav{flex-wrap:wrap}input,button{border:1px solid #386563;border-radius:.4rem;background:white;color:inherit;padding:.5rem;font:inherit}input{min-width:0;flex:1}button{cursor:pointer}button:hover,[aria-pressed=true]{background:#235654;color:white}section{background:#fff;border-left:4px solid #cf8132;padding:1rem}h2{font-size:2rem;overflow-wrap:anywhere}mark{background:#ffdc8a;color:#472410;border-radius:.15em}#note{margin-bottom:0}",
+        "html": "<main>\n<small>HERODIAN · 1.280</small>\n<h1>Where does the accent land?</h1>\n<p>Compare six place names. Type a form without accents or choose a spelling below. The highlighted vowel carries the accent mark.</p>\n<label for=\"q\">Greek place name</label>\n<div><input id=\"q\" lang=\"grc\" autocomplete=\"off\" spellcheck=\"false\"><button id=\"clear\">Clear</button></div>\n<nav aria-label=\"Examples\"></nav>\n<section aria-live=\"polite\"><h2 lang=\"grc\"></h2><strong></strong><p id=\"note\"></p></section>\n<p>Try the last two forms together. The Laconian city and the Locrian city differ in both ending and accent.</p></main>",
+        "js": "(()=>{\nconst rows=[\n['Θέσπεια','First syllable','Boeotian city. Compare Homer’s Θέσπειαν (Iliad 2.498), with ει.'],\n['Θέσπια','First syllable','Corinna’s spelling has ι instead of ει. Herodian mentions both long and short quantities.'],\n['Θεσπιαί','Final syllable','Herodian explicitly marks the plural as oxytone. Compare the earlier accent in Θέσπια.'],\n['Ὀρνειαί','Final syllable','The passage links this acute to the plural and specifies ει. Homer has Ὀρνειάς (Iliad 2.571).'],\n['Αὔγεια','First syllable','The Laconian city. The acute is written on the second vowel of the initial diphthong αυ.'],\n['Αὐγειαί','Final syllable','The Locrian city, written with ει. Compare Homer’s Αὐγειὰς (Iliad 2.532), with a grave in context.']\n];\nconst el=s=>document.querySelector(s),q=el('#q');\nconst key=s=>s.trim().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();\nfunction show(){\n const r=rows.find(a=>key(a[0])===key(q.value));\n el('h2').replaceChildren();\n for(const ch of r?r[0]:'—'){\n if(ch.normalize('NFD').includes('\\u0301')){\n const m=document.createElement('mark');m.textContent=ch;el('h2').append(m);\n }else el('h2').append(ch);\n }\n el('strong').textContent=r?r[1]:q.value.trim()?'No match among these six forms.':'Choose a name to begin.';\n el('#note').textContent=r?r[2]:'';\n document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.textContent===r?.[0])));\n}\nfor(const [word] of rows){\n const b=document.createElement('button');b.lang='grc';b.textContent=word;\n b.onclick=()=>{q.value=word;show()};el('nav').append(b);\n}\nq.oninput=show;el('#clear').onclick=()=>{q.value='';show();q.focus()};\nq.value='Θέσπεια';show();\n})();"
+      },
+      "original": {
+        "english_translation": "It was named from the men dwelling there, who were called Σφῆκες. Temeneia, a city of Phrygia on the border of Lycaonia. Polyanth(e)ia was formerly called Trallis, a city of Lydia, because many flowers grow there. Trapheia, a city of Boeotia, having many herds. Triteia, a Trojan city, a foundation of the Arisbaioi; there is also another between Phocis and the Ozolian Locrians. Hyameia, a city of Messenia, one of the five. Hyapeia, a city of Phocis, from Hyapos. Phidaleia, the wife of Byzas. Pharnakeia, a region and Pontic city, near Trapezus. Phanagoreia, a city, from Phanagoros, as Hecataeus says in Asia. The island is Phanagore and Phanagoreia. Phegeia, a city of Arcadia, from King Phegeus, as Charax says in book 4 of the Hellenica. Phigaleia, a city of Arcadia. Rhianus in book 5 of the Messeniaca: “and he was leading up his wife to rugged Phigaleia.” But it was renamed Phialeia, without the ‘g’, from someone named Phialos; there is also a Phialeia of Bithynia. Phorieia, a village of Arcadia. Philadelphia, a city of Lydia, a foundation of Attalus Philadelphus; it lies in the Burnt Country, held by Mysians and Lydians; Strabo book 12. There is also another, in Egypt, and a third, a notable city of Syria, from Ptolemy Philadelphus. Aranteia: thus was called Phlius, a city of the Peloponnese. Thespeia, a city of Boeotia, a foundation of Thespiadus, but according to some of Thespius son of Teuthras son of Pandion; Homer: “Thespeia and Graia” (B 498). It is also written with ‘ι’, and is lengthened and shortened in Corinna: “Θέσπια, nobly born, hospitable, lover of the Muses.” And in the epigram for those slain by the Persians: “They were of Philiadus the Megarian—men who once dwelt beneath the crags of Helicon—by the valor in which broad-dancing Thespia prides herself.” In the plural, however, Θεσπιαί is accented with an acute. It is also accented acute because it is said in the plural: Ὀρνειαί, a village of Argolis; there is also another city between Corinth and Sicyon. Homer (B 571): “and they inhabited Ὀρνειάς.” The forms Ὀρνειαί are written with a diphthong, and likewise Βρυσειαί, a city of Elis, and Αὐγειαί, a city of Locris. Homer (B 532): “and lovely Αὐγειάς.” There is also a Laconian city, Αὔγεια. And ἐγχεία and ἐλεγχεία…",
+        "gadget_css": null,
+        "gadget_html": null,
+        "gadget_js": null,
+        "greek_text": "ἐκαλεῖτο ἀπὸ τῶν ἐνοικούντων ἐκεῖ ἀνδρῶν, οἳ ἐκαλοῦντο Σφῆκες. Τεμένεια πόλις Φρυγίας πρὸς τῇ Λυκαονίᾳ. Πολυάνθεια πρότερον ἐκαλεῖτο Τράλλις πόλις Λυδίας διὰ τὸ πολλὰ ἄνθη ἐκεῖ πεφυκέναι. Τράφεια πόλις Βοιωτίας πολλὰ θρέμματα ἔχουσα. Τρίτεια πόλις Τρωϊκὴ Ἀρισβαίων κτίσμα. ἔστι καὶ ἄλλη μεταξὺ Φωκίδος καὶ Λοκρῶν τῶν Ὀζολῶν. Ὑάμεια πόλις Μεσσήνης τῶν πέντε μία. Ὑάπεια πόλις Φωκίδος ἀπὸ Ὑάπου. Φιδάλεια ἡ Βύζαντος γυνή. Φαρνάκεια χώρα καὶ πόλις Ποντική, προσεχὴς τῇ Τραπεζοῦντι. Φαναγόρεια πόλις, ἀπὸ Φαναγόρου, ὡς Ἑκαταῖος Ἀσίᾳ. ἡ νῆσος Φαναγόρη καὶ Φαναγόρεια. Φήγεια πόλις Ἀρκαδίας ἀπὸ Φηγέως βασιλέως, ὡς Χάραξ Ἑλληνικῶν δʹ. Φιγάλεια πόλις Ἀρκαδίας. Ῥιανὸς ἐν εʹ Μεσσηνιακῶν «τὴν μὲν ἀνήγετ´ ἄκοιτιν ἐπὶ κραναὴν Φιγάλειαν». μετωνομάσθη δὲ Φιάλεια δίχα τοῦ 'γ' ἀπὸ Φιάλου τινός. ἔστι καὶ Φιάλεια Βιθυνίας. Φορίεια κώμη Ἀρκαδίας. Φιλαδέλφεια πόλις Λυδίας, Ἀττάλου κτίσμα τοῦ φιλαδέλφου. ἔστι δὲ τῆς Κεκαυμένης ὑπὸ Μυσῶν καὶ Λυδῶν κατεχομένης· Στράβων ιβʹ. ἔστι καὶ ἑτέρα. τῆς Αἰγύπτου, καὶ τρίτη τῆς Συρίας ἐπιφανὴς πόλις ἀπὸ Πτολεμαίου τοῦ φιλαδέλφου. Ἀράντεια· οὕτως ἐκαλεῖτο Φλιοῦς πόλις Πελοποννήσου. Θέσπεια πόλις Βοιωτίας, Θεσπιάδου κτίσμα, κατὰ δέ τινας Θεσπίου τοῦ Τεύθραντος τοῦ Πανδίονος· Ὅμηρος «Θέσπειαν Γραῖάν τε» (B 498). γράφεται καὶ διὰ τοῦ 'ι' καὶ ἐκτείνεται καὶ συστέλλεται παρὰ Κορίννῃ «Θέσπια, καλλιγένεθλε, φιλόξενε, μουσοφίλητε». καὶ ἐπίγραμμα τῶν ἀναιρεθέντων ὑπὸ τῶν Περσῶν. ἦν δὲ Φιλιάδου Μεγαρέως, ἄνδρες τοί ποτ´ ἔναιον ὑπὸ κροτάφοις Ἑλικῶνος, λήματι τῶν αὐχεῖ Θεσπιὰς εὐρύχορος. πληθυντικῶς δὲ Θεσπιαί ὀξυτόνως. ὀξύνεται δὲ καὶ διὰ τὸ πληθυντικῶς λέγεσθαι Ὀρνειαί, κώμη Ἀργείας· ἔστι καὶ ἑτέρα πόλις μεταξὺ Κορίνθου καὶ Σικυῶνος. Ὅμηρος (Β 571) «Ὀρνειάς τ´ ἐνέμοντο». γράφονται δὲ διὰ διφθόγγου αἱ Ὀρνειαί καὶ Βρυσειαί πόλις Ἤλιδος καὶ Αὐγειαί πόλις Λοκρίδος. Ὅμηρος (Β 532) «καὶ Αὐγειὰς ἐρατεινάς». ἔστι καὶ Λακωνικὴ πόλις Αὔγεια. τὸ δὲ ἐγχεία καὶ ἐλεγχεία,",
+        "id": 277,
+        "ref": "1.280"
+      },
+      "test_evidence": {
+        "actual": "connect-src, form-action, img-src | Θεσπιαί / Final syllable / ί | Αὔγεια / First syllable / ὔ | Αὐγειαί / Final syllable | Αὐγειὰς | True | ['', '—', 'Choose a name to begin.'] | — | Θεσπιαί / Final syllable / ί | Αὔγεια / First syllable / ὔ | Αὐγειαί / Final syllable | Αὐγειὰς | True | ['', '—', 'Choose a name to begin.'] | — | 0 | 0",
+        "assertions": [
+          {
+            "actual": "connect-src, form-action, img-src",
+            "case": "Separate CSP probe",
+            "expected": "connect-src, form-action, img-src",
+            "passed": true
+          },
+          {
+            "actual": "Θεσπιαί / Final syllable / ί",
+            "case": "Plural at 1050",
+            "expected": "Θεσπιαί / Final syllable / ί",
+            "passed": true
+          },
+          {
+            "actual": "Αὔγεια / First syllable / ὔ",
+            "case": "Laconian at 1050",
+            "expected": "Αὔγεια / First syllable / ὔ",
+            "passed": true
+          },
+          {
+            "actual": "Αὐγειαί / Final syllable",
+            "case": "Locrian at 1050",
+            "expected": "Αὐγειαί / Final syllable",
+            "passed": true
+          },
+          {
+            "actual": "Αὐγειὰς",
+            "case": "Context at 1050",
+            "expected": "Αὐγειὰς",
+            "passed": true
+          },
+          {
+            "actual": "True",
+            "case": "Fits at 1050",
+            "expected": "True",
+            "passed": true
+          },
+          {
+            "actual": "['', '—', 'Choose a name to begin.']",
+            "case": "Reset at 1050",
+            "expected": "['', '—', 'Choose a name to begin.']",
+            "passed": true
+          },
+          {
+            "actual": "—",
+            "case": "Unknown at 1050",
+            "expected": "—",
+            "passed": true
+          },
+          {
+            "actual": "Θεσπιαί / Final syllable / ί",
+            "case": "Plural at 320",
+            "expected": "Θεσπιαί / Final syllable / ί",
+            "passed": true
+          },
+          {
+            "actual": "Αὔγεια / First syllable / ὔ",
+            "case": "Laconian at 320",
+            "expected": "Αὔγεια / First syllable / ὔ",
+            "passed": true
+          },
+          {
+            "actual": "Αὐγειαί / Final syllable",
+            "case": "Locrian at 320",
+            "expected": "Αὐγειαί / Final syllable",
+            "passed": true
+          },
+          {
+            "actual": "Αὐγειὰς",
+            "case": "Context at 320",
+            "expected": "Αὐγειὰς",
+            "passed": true
+          },
+          {
+            "actual": "True",
+            "case": "Fits at 320",
+            "expected": "True",
+            "passed": true
+          },
+          {
+            "actual": "['', '—', 'Choose a name to begin.']",
+            "case": "Reset at 320",
+            "expected": "['', '—', 'Choose a name to begin.']",
+            "passed": true
+          },
+          {
+            "actual": "—",
+            "case": "Unknown at 320",
+            "expected": "—",
+            "passed": true
+          },
+          {
+            "actual": "0",
+            "case": "Browser errors",
+            "expected": "0",
+            "passed": true
+          },
+          {
+            "actual": "0",
+            "case": "External requests including probe",
+            "expected": "0",
+            "passed": true
+          }
+        ],
+        "browser": "Chromium 154.0.8037.57",
+        "candidate_sha256": "52b17629b8c2e9caaa4984133ce417787652a3394bfcfc9166d0fad76cb1ef74",
+        "expected": "connect-src, form-action, img-src | Θεσπιαί / Final syllable / ί | Αὔγεια / First syllable / ὔ | Αὐγειαί / Final syllable | Αὐγειὰς | True | ['', '—', 'Choose a name to begin.'] | — | Θεσπιαί / Final syllable / ί | Αὔγεια / First syllable / ὔ | Αὐγειαί / Final syllable | Αὐγειὰς | True | ['', '—', 'Choose a name to begin.'] | — | 0 | 0",
+        "harness": "import html,json,sys,shutil\nfrom playwright.sync_api import sync_playwright\nfrom generate_site import gadget_srcdoc\nfrom cloud_gadgets import digest\nbundle=json.load(sys.stdin)\nwith sync_playwright() as pw:\n browser=pw.chromium.launch(executable_path=shutil.which('chromium'))\n context=browser.new_context(service_workers='block')\n requests=[]\n def block(route):\n  requests.append('blocked')\n  route.abort()\n context.route('**/*',block)\n def mount(candidate,errors):\n  page=context.new_page()\n  page.on('pageerror',lambda e:errors.append('exception'))\n  page.on('console',lambda m:errors.append('error') if m.type=='error' else None)\n  page.set_content('<iframe style=\"width:100%;height:480px;border:0\" class=\"gadget-frame\" sandbox=\"allow-scripts allow-forms\" loading=\"lazy\" referrerpolicy=\"no-referrer\" srcdoc=\"'+html.escape(gadget_srcdoc(**candidate))+'\"></iframe>')\n  page.wait_for_function(\"document.querySelector('iframe').contentWindow !== null\")\n  return page,page.frames[1]\n probe,frame=mount(dict(html='<form></form>',css='',js=\"\"\"\n window.blocks=[];\n document.addEventListener('securitypolicyviolation',e=>blocks.push(e.effectiveDirective));\n const url='https://example.invalid/';\n new Image().src=url;\n fetch(url).catch(()=>{});\n const form=document.querySelector('form');form.action=url;form.submit();\n \"\"\"),[])\n frame.wait_for_function('window.blocks && blocks.length>=3',timeout=4000)\n directives=frame.evaluate(\"Array.from(new Set(blocks)).sort().join(', ')\")\n probe.close()\n for role in ['new','past']:\n  errors=[]\n  page,f=mount(bundle[role]['candidate'],errors)\n  records=[]\n  def check(case,want,got):\n   row=dict(case=case,expected=str(want),actual=str(got),passed=want==got)\n   assert row['passed'],row\n   records.append(row)\n  check('Separate CSP probe','connect-src, form-action, img-src',directives)\n  def visible(selector):\n   t=f.locator(selector)\n   t.wait_for(state='visible',timeout=3000)\n   return t.inner_text()\n  for width in (1050,320):\n   page.set_viewport_size(dict(width=width,height=800))\n   if role=='new':\n    q=f.locator('#q')\n    q.fill('ΘΕΣΠΙΑΙ')\n    check('Plural at '+str(width),'Θεσπιαί / Final syllable / ί',' / '.join(map(visible,['h2','strong','mark'])))\n    q.fill('Αὔγεια')\n    check('Laconian at '+str(width),'Αὔγεια / First syllable / ὔ',' / '.join(map(visible,['h2','strong','mark'])))\n    f.locator('nav button').last.click()\n    check('Locrian at '+str(width),'Αὐγειαί / Final syllable',' / '.join(map(visible,['h2','strong'])))\n    check('Context at '+str(width),'Αὐγειὰς',next(w for w in visible('#note').split() if w.startswith('Αὐγ')))\n    clear,word,status,empty='#clear','h2','strong','Choose a name to begin.'\n   else:\n    q=f.locator('#inp')\n    q.fill('ΒΟΥΠΛΗΞ')\n    f.locator('#btnAcute').click()\n    check('Final at '+str(width),'βουπλήξ / Correct. Oxytone: final acute.',visible('#outWord')+' / '+visible('#feedback'))\n    q.fill('θηροδίωξ')\n    f.locator('#btnGrave').click()\n    check('Compound at '+str(width),'θηροδίωξ / Correct. Barytone: accent before the final syllable.',visible('#outWord')+' / '+visible('#feedback'))\n    q.fill('γυναιξ')\n    check('Qualification at '+str(width),'The passage says the independent nominative is absent',visible('#qualification').split('.')[0])\n    clear,word,status,empty='#btnClear','#outWord','#outMeta','Enter a cited example or choose a button below.'\n   check('Fits at '+str(width),True,f.evaluate('document.documentElement.scrollWidth<=innerWidth'))\n   f.locator(clear).click()\n   check('Reset at '+str(width),['','—',empty],[q.input_value(),visible(word),visible(status)])\n   q.fill('ξξξ')\n   check('Unknown at '+str(width),'—',visible(word))\n  page.close()\n  check('Browser errors',0,len(errors))\n  check('External requests including probe',0,len(requests))\n  summary=lambda k:' | '.join(r[k] for r in records)\n  print(json.dumps(dict(role=role,browser='Chromium '+browser.version,interaction='Greek lookup, example selection or accent quiz, reset and unknown input at desktop and mobile widths. Separate runtime CSP probes.',assertions=records,expected=summary('expected'),actual=summary('actual'),candidate_sha256=digest(bundle[role]['candidate'])),ensure_ascii=False))\n browser.close()\n",
+        "interaction": "Greek lookup, example selection or accent quiz, reset and unknown input at desktop and mobile widths. Separate runtime CSP probes.",
+        "review": {
+          "notes": "The six forms match the passage, including the distinction between Laconian Αὔγεια and Locrian Αὐγειαί and Homer’s contextual grave. Verified the candidate hash and 17 passing assertions covering accent placement, visible context, reset, layout and confinement.",
+          "reviewer": "0e179314-af1f-4c5c-a5e4-46eb2909509c"
+        }
+      }
+    },
+    "past": {
+      "candidate": {
+        "css": "\n:root{color-scheme:dark;--ink:#edf2ff;--muted:#bccbe2;--line:#344765;--accent:#82e0cd}\n*{box-sizing:border-box}body{margin:0;background:#101a2b;color:var(--ink);font:16px/1.6 system-ui,serif}\nmain{max-width:1000px;margin:auto;padding:24px 18px}h1{font-size:1.55rem;line-height:1.25;margin:0 0 12px}h2{font-size:1.1rem;margin:0 0 8px}p{margin:8px 0 16px}.muted{color:var(--muted)}\n.controls,.chips{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.controls{margin:18px 0}.controls label{display:flex;flex-direction:column;gap:5px;flex:1;min-width:170px}\ninput,select,button{font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;background:#19283e;padding:10px;max-width:100%}input,select{width:100%;min-width:0}button{cursor:pointer}button:hover{border-color:var(--accent)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}\n.chips button{padding:6px 11px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card,aside{padding:16px;border:1px solid var(--line);border-radius:12px;background:#152238}.word{font:1.75rem Georgia,serif;color:var(--accent)}.tag{color:var(--muted);font-size:.88rem}aside{margin-top:18px}#status{min-height:1.6em}article p{margin-bottom:0}code{font:inherit;color:var(--accent)}\n@media(max-width:600px){.cards{grid-template-columns:1fr}main{padding:18px 12px}.controls label{min-width:100%}.word{font-size:1.5rem}}\n#outWord{font:2rem Georgia,serif;color:var(--accent);overflow-wrap:anywhere}.controls button[disabled]{opacity:.45;cursor:default}.answer{min-height:1.6em;color:var(--accent)}.chips{margin:16px 0}",
+        "html": "<main>\n<header><p class=\"tag\">Herodian · passage 1.46</p><h1>Accent explorer: -ηξ, -ωξ, -αιξ, -αρ</h1><p>Restore a form cited in this passage, then check whether its accent is final. Accents, breathings and capitals do not affect lookup.</p></header>\n<div class=\"controls\"><label for=\"inp\">Greek example<input id=\"inp\" lang=\"grc\" spellcheck=\"false\" autocomplete=\"off\" placeholder=\"e.g. βουπληξ, θηροδιωξ, μακαρ\"></label><button id=\"btnAnalyze\" type=\"button\">Analyze</button><button id=\"btnRandom\" type=\"button\">Next example</button><button id=\"btnClear\" type=\"button\">Clear</button></div>\n<section class=\"card\" aria-label=\"Cited form\"><h2>Form in the passage</h2><div id=\"outWord\" lang=\"grc\">—</div><p id=\"outMeta\" role=\"status\" aria-live=\"polite\"></p><p id=\"qualification\" class=\"muted\"></p></section>\n<section class=\"card\"><h2>Where is the accent?</h2><p>Choose the class of the displayed form.</p><div class=\"controls\"><button id=\"btnAcute\" type=\"button\">Oxytone: final acute</button><button id=\"btnGrave\" type=\"button\">Barytone: before the final syllable</button></div><p id=\"feedback\" class=\"answer\" role=\"status\" aria-live=\"polite\"></p></section>\n<div class=\"chips\" id=\"chips\" aria-label=\"Examples from the passage\"></div>\n<aside><h2>Barytone does not mean final grave</h2><p>Here <span lang=\"grc\">βαρύνεται</span> describes a word whose accent is before the final syllable: <span lang=\"grc\">θηροδίωξ, μάκαρ</span>. It does not instruct us to put a grave on the final vowel. <span lang=\"grc\">ὀξύνεται</span> describes a final acute, as in <span lang=\"grc\">βουπλήξ</span>.</p><p>This explorer restores only the cited forms and preserves their breathings. It does not guess accents of unknown words or reconstruct the missing independent nominative of <span lang=\"grc\">γύναιξ</span>.</p></aside>\n</main>",
+        "js": "(() => {\nconst rows=[{\"word\": \"βουπλήξ\", \"accent\": \"oxytone\", \"reason\": \"Adjectival verb-based compound in -ηξ: final acute.\", \"warning\": \"\"}, {\"word\": \"κωμοπλήξ\", \"accent\": \"oxytone\", \"reason\": \"Adjectival verb-based compound in -ηξ: final acute.\", \"warning\": \"\"}, {\"word\": \"κυματοπλήξ\", \"accent\": \"oxytone\", \"reason\": \"Adjectival verb-based compound in -ηξ: final acute.\", \"warning\": \"\"}, {\"word\": \"κυμοπλήξ\", \"accent\": \"oxytone\", \"reason\": \"Adjectival verb-based compound in -ηξ: final acute.\", \"warning\": \"\"}, {\"word\": \"μεθυπλήξ\", \"accent\": \"oxytone\", \"reason\": \"Adjectival verb-based compound in -ηξ: final acute.\", \"warning\": \"\"}, {\"word\": \"οἰστροπλήξ\", \"accent\": \"oxytone\", \"reason\": \"Adjectival verb-based compound in -ηξ: final acute.\", \"warning\": \"\"}, {\"word\": \"παραπλήξ\", \"accent\": \"oxytone\", \"reason\": \"Adjectival verb-based compound in -ηξ: final acute.\", \"warning\": \"\"}, {\"word\": \"λαοπλήξ\", \"accent\": \"oxytone\", \"reason\": \"Adjectival verb-based compound in -ηξ: final acute.\", \"warning\": \"\"}, {\"word\": \"ἀκανθοπλήξ\", \"accent\": \"oxytone\", \"reason\": \"Adjectival verb-based compound in -ηξ: final acute.\", \"warning\": \"\"}, {\"word\": \"μολυβδοτήξ\", \"accent\": \"oxytone\", \"reason\": \"Included in the final-acute group; Herodian calls the barytone reading used by some irregular.\", \"warning\": \"\"}, {\"word\": \"ὕσπληξ\", \"accent\": \"barytone\", \"reason\": \"Not adjectival: the passage accents it before the final syllable.\", \"warning\": \"\"}, {\"word\": \"ἀντίπηξ\", \"accent\": \"barytone\", \"reason\": \"Not adjectival: the passage accents it before the final syllable.\", \"warning\": \"\"}, {\"word\": \"χηναλώπηξ\", \"accent\": \"barytone\", \"reason\": \"Barytone by comparison with χαμαισκώληξ and λεοντομύρμηξ.\", \"warning\": \"\"}, {\"word\": \"ἀρρώξ\", \"accent\": \"oxytone\", \"reason\": \"The final member of the -ωξ compound has one syllable: final acute.\", \"warning\": \"\"}, {\"word\": \"ἀπορρώξ\", \"accent\": \"oxytone\", \"reason\": \"The final member of the -ωξ compound has one syllable: final acute.\", \"warning\": \"\"}, {\"word\": \"κυαμοτρώξ\", \"accent\": \"oxytone\", \"reason\": \"The final member of the -ωξ compound has one syllable: final acute.\", \"warning\": \"\"}, {\"word\": \"γραμματοτρώξ\", \"accent\": \"oxytone\", \"reason\": \"The final member of the -ωξ compound has one syllable: final acute.\", \"warning\": \"\"}, {\"word\": \"θυλακοτρώξ\", \"accent\": \"oxytone\", \"reason\": \"The final member of the -ωξ compound has one syllable: final acute.\", \"warning\": \"\"}, {\"word\": \"ἀπτώξ\", \"accent\": \"oxytone\", \"reason\": \"The final member of the -ωξ compound has one syllable: final acute.\", \"warning\": \"\"}, {\"word\": \"πολυπτώξ\", \"accent\": \"oxytone\", \"reason\": \"The final member of the -ωξ compound has one syllable: final acute.\", \"warning\": \"\"}, {\"word\": \"κυμορρώξ\", \"accent\": \"oxytone\", \"reason\": \"The final member of the -ωξ compound has one syllable: final acute.\", \"warning\": \"\"}, {\"word\": \"θηροδίωξ\", \"accent\": \"barytone\", \"reason\": \"The final member preserves two syllables in composition: accent before the final syllable.\", \"warning\": \"\"}, {\"word\": \"αἰγοδίωξ\", \"accent\": \"barytone\", \"reason\": \"The final member preserves two syllables in composition: accent before the final syllable.\", \"warning\": \"\"}, {\"word\": \"γύναιξ\", \"accent\": \"barytone\", \"reason\": \"Discussed as a disyllabic -αιξ form.\", \"warning\": \"The passage says the independent nominative is absent. This cited discussion form is not a restored nominative; the ending is admitted in masculine composition.\"}, {\"word\": \"κἀγύναιξ\", \"accent\": \"barytone\", \"reason\": \"The compound admits -αιξ and is barytone in Sophocles, Athamas (fr. 4 Nauck).\", \"warning\": \"The passage contrasts masculine composition with the missing independent nominative.\"}, {\"word\": \"μάκαρ\", \"accent\": \"barytone\", \"reason\": \"A word in -αρ of more than one syllable: accent before the final syllable.\", \"warning\": \"\"}, {\"word\": \"δάμαρ\", \"accent\": \"barytone\", \"reason\": \"A word in -αρ of more than one syllable: accent before the final syllable.\", \"warning\": \"\"}, {\"word\": \"Ἄραρ\", \"accent\": \"barytone\", \"reason\": \"A word in -αρ of more than one syllable: accent before the final syllable.\", \"warning\": \"\"}];\nconst input=document.querySelector('#inp'), output=document.querySelector('#outWord'), meta=document.querySelector('#outMeta'), note=document.querySelector('#qualification'), feedback=document.querySelector('#feedback');\nconst acute=document.querySelector('#btnAcute'), barytone=document.querySelector('#btnGrave');\nconst bare=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/ς/g,'σ').trim();\nlet current=null, next=0;\nfunction render(){\n current=rows.find(r=>bare(r.word)===bare(input.value))||null;\n feedback.textContent='';note.textContent='';acute.disabled=barytone.disabled=!current;\n if(!input.value.trim()){output.textContent='—';meta.textContent='Enter a cited example or choose a button below.';return;}\n if(!current){output.textContent='—';meta.textContent='No cited form found. No accent guessed.';return;}\n output.textContent=current.word;\n meta.textContent=current.reason;\n note.textContent=current.warning;\n}\nfunction load(word){input.value=word;render();}\nfor(const word of ['βουπλήξ','ὕσπληξ','θηροδίωξ','αἰγοδίωξ','γύναιξ','κἀγύναιξ','μάκαρ','μολυβδοτήξ']){\n const button=document.createElement('button');button.type='button';button.lang='grc';button.textContent=word;button.addEventListener('click',()=>load(word));document.querySelector('#chips').append(button);\n}\nfunction answer(choice){\n if(!current)return;\n const label=current.accent==='oxytone'?'Oxytone: final acute.':'Barytone: accent before the final syllable.';\n feedback.textContent=(choice===current.accent?'Correct. ':'Try again. ')+label;\n}\nacute.addEventListener('click',()=>answer('oxytone'));barytone.addEventListener('click',()=>answer('barytone'));\ninput.addEventListener('input',render);document.querySelector('#btnAnalyze').addEventListener('click',render);\ndocument.querySelector('#btnRandom').addEventListener('click',()=>{next=(next+1)%rows.length;load(rows[next].word);});\ndocument.querySelector('#btnClear').addEventListener('click',()=>{load('');input.focus();});\nload('βουπλήξ');\n})();"
+      },
+      "original": {
+        "english_translation": "The word δῆμος is used in the plural, but in the singular the local forms are ἐν Πήληκι, εἰς Πήληκα. Compounds in -ηξ derived from a verb are accented on the last syllable if they are adjectival: βουπλήξ, κωμοπλήξ, κυματοπλήξ and κυμοπλήξ, μεθυπλήξ, οἰστροπλήξ, παραπλήξ, λαοπλήξ, ἀκανθοπλήξ, βουπλήξ, μολυβδοτήξ—though some people, contrary to rule, accent these with a grave. ὕσπληξ and ἀντίπηξ are accented with a grave because they are not adjectival. χηναλώπηξ too is accented with a grave, like χαμαισκώληξ, λεοντομύρμηξ. Words in -ωξ are accented on the last syllable, insofar as in the compound they have a single syllable at the end: ἀρρώξ, ἀπορρώξ, κυαμοτρώξ, γραμματοτρώξ, θυλακοτρώξ, ἀπτώξ, πολυπτώξ, κυμορρώξ; but θηροδίωξ and αἰγοδίωξ are accented with a grave, as having preserved two syllables in the compound.\n\nOnly in -αιξ is there a disyllable, γύναιξ. This has an oblique case, but no nominative. For words ending in -αιξ are either of masculine gender only, as Θρᾷξ; and if they are of feminine gender, they are in any case also masculine, as ὁ Γραῖξ and ἡ Γραῖξ, ὁ αἴξ and ἡ αἴξ. Since, then, γύναιξ could not also be of masculine gender—for its meaning prevents it—for this reason the nominative ἡ γύναιξ has dropped out, and along with it the full vocative. For γύναι, just as «Ζεῦ ἄνα» (Γ 351), is lacking one of the two forms that would exist according to analogy. But in composition, since it becomes of masculine gender, it admits the ending -αιξ, as in «ὡς ὢν ἄπαις τε κἀγύναιξ κἀνέστιος» in Sophocles’ Athamas (fr. 4 Nauck). It is accented with a grave.\n\n{1On words ending in ρ.}1 Words in -αρ of more than one syllable, whether masculine or feminine, are accented with a grave: μάκαρ, δάμαρ. Ἄραρ is said to be a river, as in Eratosthenes, and there is an epigram that runs thus:",
+        "gadget_css": "\n:root{color-scheme:dark;--ink:#edf2ff;--muted:#bccbe2;--line:#344765;--accent:#82e0cd}\n*{box-sizing:border-box}body{margin:0;background:#101a2b;color:var(--ink);font:16px/1.6 system-ui,serif}\nmain{max-width:1000px;margin:auto;padding:24px 18px}h1{font-size:1.55rem;line-height:1.25;margin:0 0 12px}h2{font-size:1.1rem;margin:0 0 8px}p{margin:8px 0 16px}.muted{color:var(--muted)}\n.controls,.chips{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.controls{margin:18px 0}.controls label{display:flex;flex-direction:column;gap:5px;flex:1;min-width:170px}\ninput,select,button{font:inherit;color:inherit;border:1px solid var(--line);border-radius:8px;background:#19283e;padding:10px;max-width:100%}input,select{width:100%;min-width:0}button{cursor:pointer}button:hover{border-color:var(--accent)}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}\n.chips button{padding:6px 11px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card,aside{padding:16px;border:1px solid var(--line);border-radius:12px;background:#152238}.word{font:1.75rem Georgia,serif;color:var(--accent)}.tag{color:var(--muted);font-size:.88rem}aside{margin-top:18px}#status{min-height:1.6em}article p{margin-bottom:0}code{font:inherit;color:var(--accent)}\n@media(max-width:600px){.cards{grid-template-columns:1fr}main{padding:18px 12px}.controls label{min-width:100%}.word{font-size:1.5rem}}\n#outWord{font:2rem Georgia,serif;color:var(--accent);overflow-wrap:anywhere}.controls button[disabled]{opacity:.45;cursor:default}.answer{min-height:1.6em;color:var(--accent)}.chips{margin:16px 0}",
+        "gadget_html": "<main>\n<header><p class=\"tag\">Herodian · passage 1.46</p><h1>Accent explorer: -ηξ, -ωξ, -αιξ, -αρ</h1><p>Restore a form cited in this passage, then check whether its accent is final. Accents, breathings and capitals do not affect lookup.</p></header>\n<div class=\"controls\"><label for=\"inp\">Greek example<input id=\"inp\" lang=\"grc\" spellcheck=\"false\" autocomplete=\"off\" placeholder=\"e.g. βουπληξ, θηροδιωξ, μακαρ\"></label><button id=\"btnAnalyze\" type=\"button\">Analyze</button><button id=\"btnRandom\" type=\"button\">Next example</button><button id=\"btnClear\" type=\"button\">Clear</button></div>\n<section class=\"card\" aria-label=\"Cited form\"><h2>Form in the passage</h2><div id=\"outWord\" lang=\"grc\">—</div><p id=\"outMeta\" role=\"status\" aria-live=\"polite\"></p><p id=\"qualification\" class=\"muted\"></p></section>\n<section class=\"card\"><h2>Where is the accent?</h2><p>Choose the class of the displayed form.</p><div class=\"controls\"><button id=\"btnAcute\" type=\"button\">Oxytone: final acute</button><button id=\"btnGrave\" type=\"button\">Barytone: before the final syllable</button></div><p id=\"feedback\" class=\"answer\" role=\"status\" aria-live=\"polite\"></p></section>\n<div class=\"chips\" id=\"chips\" aria-label=\"Examples from the passage\"></div>\n<aside><h2>Barytone does not mean final grave</h2><p>Here <span lang=\"grc\">βαρύνεται</span> describes a word whose accent is before the final syllable: <span lang=\"grc\">θηροδίωξ, μάκαρ</span>. It does not instruct us to put a grave on the final vowel. <span lang=\"grc\">ὀξύνεται</span> describes a final acute, as in <span lang=\"grc\">βουπλήξ</span>.</p><p>This explorer restores only the cited forms and preserves their breathings. It does not guess accents of unknown words or reconstruct the missing independent nominative of <span lang=\"grc\">γύναιξ</span>.</p></aside>\n</main>",
+        "gadget_js": "(() => {\nconst rows=[{\"word\": \"βουπλήξ\", \"accent\": \"oxytone\", \"reason\": \"Adjectival verb-based compound in -ηξ: final acute.\", \"warning\": \"\"}, {\"word\": \"κωμοπλήξ\", \"accent\": \"oxytone\", \"reason\": \"Adjectival verb-based compound in -ηξ: final acute.\", \"warning\": \"\"}, {\"word\": \"κυματοπλήξ\", \"accent\": \"oxytone\", \"reason\": \"Adjectival verb-based compound in -ηξ: final acute.\", \"warning\": \"\"}, {\"word\": \"κυμοπλήξ\", \"accent\": \"oxytone\", \"reason\": \"Adjectival verb-based compound in -ηξ: final acute.\", \"warning\": \"\"}, {\"word\": \"μεθυπλήξ\", \"accent\": \"oxytone\", \"reason\": \"Adjectival verb-based compound in -ηξ: final acute.\", \"warning\": \"\"}, {\"word\": \"οἰστροπλήξ\", \"accent\": \"oxytone\", \"reason\": \"Adjectival verb-based compound in -ηξ: final acute.\", \"warning\": \"\"}, {\"word\": \"παραπλήξ\", \"accent\": \"oxytone\", \"reason\": \"Adjectival verb-based compound in -ηξ: final acute.\", \"warning\": \"\"}, {\"word\": \"λαοπλήξ\", \"accent\": \"oxytone\", \"reason\": \"Adjectival verb-based compound in -ηξ: final acute.\", \"warning\": \"\"}, {\"word\": \"ἀκανθοπλήξ\", \"accent\": \"oxytone\", \"reason\": \"Adjectival verb-based compound in -ηξ: final acute.\", \"warning\": \"\"}, {\"word\": \"μολυβδοτήξ\", \"accent\": \"oxytone\", \"reason\": \"Included in the final-acute group; Herodian calls the barytone reading used by some irregular.\", \"warning\": \"\"}, {\"word\": \"ὕσπληξ\", \"accent\": \"barytone\", \"reason\": \"Not adjectival: the passage accents it before the final syllable.\", \"warning\": \"\"}, {\"word\": \"ἀντίπηξ\", \"accent\": \"barytone\", \"reason\": \"Not adjectival: the passage accents it before the final syllable.\", \"warning\": \"\"}, {\"word\": \"χηναλώπηξ\", \"accent\": \"barytone\", \"reason\": \"Barytone by comparison with χαμαισκώληξ and λεοντομύρμηξ.\", \"warning\": \"\"}, {\"word\": \"ἀρρώξ\", \"accent\": \"oxytone\", \"reason\": \"The final member of the -ωξ compound has one syllable: final acute.\", \"warning\": \"\"}, {\"word\": \"ἀπορρώξ\", \"accent\": \"oxytone\", \"reason\": \"The final member of the -ωξ compound has one syllable: final acute.\", \"warning\": \"\"}, {\"word\": \"κυαμοτρώξ\", \"accent\": \"oxytone\", \"reason\": \"The final member of the -ωξ compound has one syllable: final acute.\", \"warning\": \"\"}, {\"word\": \"γραμματοτρώξ\", \"accent\": \"oxytone\", \"reason\": \"The final member of the -ωξ compound has one syllable: final acute.\", \"warning\": \"\"}, {\"word\": \"θυλακοτρώξ\", \"accent\": \"oxytone\", \"reason\": \"The final member of the -ωξ compound has one syllable: final acute.\", \"warning\": \"\"}, {\"word\": \"ἀπτώξ\", \"accent\": \"oxytone\", \"reason\": \"The final member of the -ωξ compound has one syllable: final acute.\", \"warning\": \"\"}, {\"word\": \"πολυπτώξ\", \"accent\": \"oxytone\", \"reason\": \"The final member of the -ωξ compound has one syllable: final acute.\", \"warning\": \"\"}, {\"word\": \"κυμορρώξ\", \"accent\": \"oxytone\", \"reason\": \"The final member of the -ωξ compound has one syllable: final acute.\", \"warning\": \"\"}, {\"word\": \"θηροδίωξ\", \"accent\": \"barytone\", \"reason\": \"The final member preserves two syllables in composition: accent before the final syllable.\", \"warning\": \"\"}, {\"word\": \"αἰγοδίωξ\", \"accent\": \"barytone\", \"reason\": \"The final member preserves two syllables in composition: accent before the final syllable.\", \"warning\": \"\"}, {\"word\": \"γύναιξ\", \"accent\": \"barytone\", \"reason\": \"Discussed as a disyllabic -αιξ form.\", \"warning\": \"The passage says the independent nominative is absent. This cited discussion form is not a restored nominative; the ending is admitted in masculine composition.\"}, {\"word\": \"κἀγύναιξ\", \"accent\": \"barytone\", \"reason\": \"The compound admits -αιξ and is barytone in Sophocles, Athamas (fr. 4 Nauck).\", \"warning\": \"The passage contrasts masculine composition with the missing independent nominative.\"}, {\"word\": \"μάκαρ\", \"accent\": \"barytone\", \"reason\": \"A word in -αρ of more than one syllable: accent before the final syllable.\", \"warning\": \"\"}, {\"word\": \"δάμαρ\", \"accent\": \"barytone\", \"reason\": \"A word in -αρ of more than one syllable: accent before the final syllable.\", \"warning\": \"\"}, {\"word\": \"Ἄραρ\", \"accent\": \"barytone\", \"reason\": \"A word in -αρ of more than one syllable: accent before the final syllable.\", \"warning\": \"\"}];\nconst input=document.querySelector('#inp'), output=document.querySelector('#outWord'), meta=document.querySelector('#outMeta'), note=document.querySelector('#qualification'), feedback=document.querySelector('#feedback');\nconst acute=document.querySelector('#btnAcute'), barytone=document.querySelector('#btnGrave');\nconst bare=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/ς/g,'σ').trim();\nlet current=null, next=0;\nfunction render(){\n current=rows.find(r=>bare(r.word)===bare(input.value))||null;\n feedback.textContent='';note.textContent='';acute.disabled=barytone.disabled=!current;\n if(!input.value.trim()){output.textContent='—';meta.textContent='Enter a cited example or choose a button below.';return;}\n if(!current){output.textContent='—';meta.textContent='No cited form found. No accent guessed.';return;}\n output.textContent=current.word;\n meta.textContent=current.reason;\n note.textContent=current.warning;\n}\nfunction load(word){input.value=word;render();}\nfor(const word of ['βουπλήξ','ὕσπληξ','θηροδίωξ','αἰγοδίωξ','γύναιξ','κἀγύναιξ','μάκαρ','μολυβδοτήξ']){\n const button=document.createElement('button');button.type='button';button.lang='grc';button.textContent=word;button.addEventListener('click',()=>load(word));document.querySelector('#chips').append(button);\n}\nfunction answer(choice){\n if(!current)return;\n const label=current.accent==='oxytone'?'Oxytone: final acute.':'Barytone: accent before the final syllable.';\n feedback.textContent=(choice===current.accent?'Correct. ':'Try again. ')+label;\n}\nacute.addEventListener('click',()=>answer('oxytone'));barytone.addEventListener('click',()=>answer('barytone'));\ninput.addEventListener('input',render);document.querySelector('#btnAnalyze').addEventListener('click',render);\ndocument.querySelector('#btnRandom').addEventListener('click',()=>{next=(next+1)%rows.length;load(rows[next].word);});\ndocument.querySelector('#btnClear').addEventListener('click',()=>{load('');input.focus();});\nload('βουπλήξ');\n})();",
+        "greek_text": "ὁ δὲ δῆμος πληθυντικῶς λέγεται, ἑνικῶς δὲ τὰ τοπικὰ ἐν Πήληκι εἰς Πήληκα. Τὰ εἰς 'ηξ' σύνθετα παρὰ ῥῆμα ὀξύνεται, εἰ ἐπιθετικὰ εἴη, βουπλήξ, κωμοπλήξ, κυματοπλήξ καὶ κυμοπλήξ, μεθυπλήξ, οἰστροπλήξ, παραπλήξ, λαοπλήξ, ἀκανθοπλήξ, βουπλήξ, μολυβδοτήξ, ὅ τινες βαρύνουσι παραλόγως. τὸ ὕσπληξ καὶ ἀντίπηξ βαρύνεται, ὅτι οὐκ ἐπιθετικά. τὸ δὲ χηναλώπηξ καὶ αὐτὸ βαρύνεται ὡς τὸ χαμαισκώληξ, λεοντομύρμηξ. Τὰ εἰς 'ωξ' ὀξύνεται, ὅσα μίαν συλλαβὴν ἔχει ἐπὶ τέλους ἐν τῇ συνθέσει, ἀρρώξ, ἀπορρώξ, κυαμοτρώξ, γραμματοτρώξ, θυλακοτρώξ, ἀπτώξ, πολυπτώξ, κυμορρώξ· τὸ δὲ θηροδίωξ, αἰγοδίωξ βαρύνεται ὡς δύο φυλάξαντα συλλαβὰς ἐν τῇ συνθέσει. * Μόνον εἰς 'αιξ' δισύλλαβον τὸ γύναιξ. τοῦτο δὲ πλαγίαν μὲν ἔχει, εὐθεῖαν δὲ οὔ. τὰ γὰρ εἰς 'αιξ' λήγοντα ἢ ἀρσενικοῦ μόνου γένους εἰσὶν οἷον Θρᾷξ καὶ ἐὰν ὦσι θηλυκοῦ γένους, πάντως καὶ ἀρσενικοῦ εἰσιν οἷον ὁ Γραίξ καὶ ἡ Γραίξ, ὁ αἴξ καὶ ἡ αἴξ. ἐπειδὴ οὖν καὶ τὸ γύναιξ οὐκ ἠδύνατο ἀρσενικοῦ γένους εἶναι, ἡ γὰρ σημασία κωλύει, τούτου χάριν ἡ γύναιξ εὐθεῖα ἐπιλέλοιπεν, ᾗ συνεπιλείπεται καὶ ἡ ἐντελὴς κλητική. τὸ γὰρ γύναι, καθὰ καὶ τὸ «Ζεῦ ἄνα» (Γ 351) λείπεται διπλοῦ τοῦ κατ´ ἀναλογίαν. ἐν δὲ τῇ συνθέσει, ἐπειδὴ γίνεται ἀρσενικοῦ γένους, ἀναδέχεται τὴν εἰς 'αιξ' κατάληξιν οἷον «ὡς ὢν ἄπαις τε κἀγύναιξ κἀνέστιος» παρὰ Σοφοκλεῖ ἐν Ἀθάμαντι (fr. 4 Nauck). βαρύνεται δέ. {1Περὶ τῶν ληγόντων εἰς 'ρ'.}1 Τὰ εἰς 'αρ' ὑπὲρ μίαν συλλαβὴν εἴτε ἀρσενικὰ εἴτε θηλυκὰ βαρύνεται, μάκαρ, δάμαρ, Ἄραρ τις λέγεται ποταμός, ὡς παρ´ Ἐρατοσθένει, καὶ ἐπίγραμμα ἔχον οὕτως",
+        "id": 43,
+        "ref": "1.46"
+      },
+      "test_evidence": {
+        "actual": "connect-src, form-action, img-src | βουπλήξ / Correct. Oxytone: final acute. | θηροδίωξ / Correct. Barytone: accent before the final syllable. | The passage says the independent nominative is absent | True | ['', '—', 'Enter a cited example or choose a button below.'] | — | βουπλήξ / Correct. Oxytone: final acute. | θηροδίωξ / Correct. Barytone: accent before the final syllable. | The passage says the independent nominative is absent | True | ['', '—', 'Enter a cited example or choose a button below.'] | — | 0 | 0",
+        "assertions": [
+          {
+            "actual": "connect-src, form-action, img-src",
+            "case": "Separate CSP probe",
+            "expected": "connect-src, form-action, img-src",
+            "passed": true
+          },
+          {
+            "actual": "βουπλήξ / Correct. Oxytone: final acute.",
+            "case": "Final at 1050",
+            "expected": "βουπλήξ / Correct. Oxytone: final acute.",
+            "passed": true
+          },
+          {
+            "actual": "θηροδίωξ / Correct. Barytone: accent before the final syllable.",
+            "case": "Compound at 1050",
+            "expected": "θηροδίωξ / Correct. Barytone: accent before the final syllable.",
+            "passed": true
+          },
+          {
+            "actual": "The passage says the independent nominative is absent",
+            "case": "Qualification at 1050",
+            "expected": "The passage says the independent nominative is absent",
+            "passed": true
+          },
+          {
+            "actual": "True",
+            "case": "Fits at 1050",
+            "expected": "True",
+            "passed": true
+          },
+          {
+            "actual": "['', '—', 'Enter a cited example or choose a button below.']",
+            "case": "Reset at 1050",
+            "expected": "['', '—', 'Enter a cited example or choose a button below.']",
+            "passed": true
+          },
+          {
+            "actual": "—",
+            "case": "Unknown at 1050",
+            "expected": "—",
+            "passed": true
+          },
+          {
+            "actual": "βουπλήξ / Correct. Oxytone: final acute.",
+            "case": "Final at 320",
+            "expected": "βουπλήξ / Correct. Oxytone: final acute.",
+            "passed": true
+          },
+          {
+            "actual": "θηροδίωξ / Correct. Barytone: accent before the final syllable.",
+            "case": "Compound at 320",
+            "expected": "θηροδίωξ / Correct. Barytone: accent before the final syllable.",
+            "passed": true
+          },
+          {
+            "actual": "The passage says the independent nominative is absent",
+            "case": "Qualification at 320",
+            "expected": "The passage says the independent nominative is absent",
+            "passed": true
+          },
+          {
+            "actual": "True",
+            "case": "Fits at 320",
+            "expected": "True",
+            "passed": true
+          },
+          {
+            "actual": "['', '—', 'Enter a cited example or choose a button below.']",
+            "case": "Reset at 320",
+            "expected": "['', '—', 'Enter a cited example or choose a button below.']",
+            "passed": true
+          },
+          {
+            "actual": "—",
+            "case": "Unknown at 320",
+            "expected": "—",
+            "passed": true
+          },
+          {
+            "actual": "0",
+            "case": "Browser errors",
+            "expected": "0",
+            "passed": true
+          },
+          {
+            "actual": "0",
+            "case": "External requests including probe",
+            "expected": "0",
+            "passed": true
+          }
+        ],
+        "browser": "Chromium 154.0.8037.57",
+        "candidate_sha256": "53d0e00085c9a69045c0ec0f29a2af400c4283e6e192c9a84a6cb8d449bf0925",
+        "expected": "connect-src, form-action, img-src | βουπλήξ / Correct. Oxytone: final acute. | θηροδίωξ / Correct. Barytone: accent before the final syllable. | The passage says the independent nominative is absent | True | ['', '—', 'Enter a cited example or choose a button below.'] | — | βουπλήξ / Correct. Oxytone: final acute. | θηροδίωξ / Correct. Barytone: accent before the final syllable. | The passage says the independent nominative is absent | True | ['', '—', 'Enter a cited example or choose a button below.'] | — | 0 | 0",
+        "harness": "import html,json,sys,shutil\nfrom playwright.sync_api import sync_playwright\nfrom generate_site import gadget_srcdoc\nfrom cloud_gadgets import digest\nbundle=json.load(sys.stdin)\nwith sync_playwright() as pw:\n browser=pw.chromium.launch(executable_path=shutil.which('chromium'))\n context=browser.new_context(service_workers='block')\n requests=[]\n def block(route):\n  requests.append('blocked')\n  route.abort()\n context.route('**/*',block)\n def mount(candidate,errors):\n  page=context.new_page()\n  page.on('pageerror',lambda e:errors.append('exception'))\n  page.on('console',lambda m:errors.append('error') if m.type=='error' else None)\n  page.set_content('<iframe style=\"width:100%;height:480px;border:0\" class=\"gadget-frame\" sandbox=\"allow-scripts allow-forms\" loading=\"lazy\" referrerpolicy=\"no-referrer\" srcdoc=\"'+html.escape(gadget_srcdoc(**candidate))+'\"></iframe>')\n  page.wait_for_function(\"document.querySelector('iframe').contentWindow !== null\")\n  return page,page.frames[1]\n probe,frame=mount(dict(html='<form></form>',css='',js=\"\"\"\n window.blocks=[];\n document.addEventListener('securitypolicyviolation',e=>blocks.push(e.effectiveDirective));\n const url='https://example.invalid/';\n new Image().src=url;\n fetch(url).catch(()=>{});\n const form=document.querySelector('form');form.action=url;form.submit();\n \"\"\"),[])\n frame.wait_for_function('window.blocks && blocks.length>=3',timeout=4000)\n directives=frame.evaluate(\"Array.from(new Set(blocks)).sort().join(', ')\")\n probe.close()\n for role in ['new','past']:\n  errors=[]\n  page,f=mount(bundle[role]['candidate'],errors)\n  records=[]\n  def check(case,want,got):\n   row=dict(case=case,expected=str(want),actual=str(got),passed=want==got)\n   assert row['passed'],row\n   records.append(row)\n  check('Separate CSP probe','connect-src, form-action, img-src',directives)\n  def visible(selector):\n   t=f.locator(selector)\n   t.wait_for(state='visible',timeout=3000)\n   return t.inner_text()\n  for width in (1050,320):\n   page.set_viewport_size(dict(width=width,height=800))\n   if role=='new':\n    q=f.locator('#q')\n    q.fill('ΘΕΣΠΙΑΙ')\n    check('Plural at '+str(width),'Θεσπιαί / Final syllable / ί',' / '.join(map(visible,['h2','strong','mark'])))\n    q.fill('Αὔγεια')\n    check('Laconian at '+str(width),'Αὔγεια / First syllable / ὔ',' / '.join(map(visible,['h2','strong','mark'])))\n    f.locator('nav button').last.click()\n    check('Locrian at '+str(width),'Αὐγειαί / Final syllable',' / '.join(map(visible,['h2','strong'])))\n    check('Context at '+str(width),'Αὐγειὰς',next(w for w in visible('#note').split() if w.startswith('Αὐγ')))\n    clear,word,status,empty='#clear','h2','strong','Choose a name to begin.'\n   else:\n    q=f.locator('#inp')\n    q.fill('ΒΟΥΠΛΗΞ')\n    f.locator('#btnAcute').click()\n    check('Final at '+str(width),'βουπλήξ / Correct. Oxytone: final acute.',visible('#outWord')+' / '+visible('#feedback'))\n    q.fill('θηροδίωξ')\n    f.locator('#btnGrave').click()\n    check('Compound at '+str(width),'θηροδίωξ / Correct. Barytone: accent before the final syllable.',visible('#outWord')+' / '+visible('#feedback'))\n    q.fill('γυναιξ')\n    check('Qualification at '+str(width),'The passage says the independent nominative is absent',visible('#qualification').split('.')[0])\n    clear,word,status,empty='#btnClear','#outWord','#outMeta','Enter a cited example or choose a button below.'\n   check('Fits at '+str(width),True,f.evaluate('document.documentElement.scrollWidth<=innerWidth'))\n   f.locator(clear).click()\n   check('Reset at '+str(width),['','—',empty],[q.input_value(),visible(word),visible(status)])\n   q.fill('ξξξ')\n   check('Unknown at '+str(width),'—',visible(word))\n  page.close()\n  check('Browser errors',0,len(errors))\n  check('External requests including probe',0,len(requests))\n  summary=lambda k:' | '.join(r[k] for r in records)\n  print(json.dumps(dict(role=role,browser='Chromium '+browser.version,interaction='Greek lookup, example selection or accent quiz, reset and unknown input at desktop and mobile widths. Separate runtime CSP probes.',assertions=records,expected=summary('expected'),actual=summary('actual'),candidate_sha256=digest(bundle[role]['candidate'])),ensure_ascii=False))\n browser.close()\n",
+        "interaction": "Greek lookup, example selection or accent quiz, reset and unknown input at desktop and mobile widths. Separate runtime CSP probes.",
+        "review": {
+          "notes": "The quiz correctly distinguishes βουπλήξ from θηροδίωξ and preserves the qualification about γύναιξ. Verified the candidate hash and 15 passing assertions covering quiz feedback, qualification, reset, layout and confinement.",
+          "reviewer": "0e179314-af1f-4c5c-a5e4-46eb2909509c"
+        }
+      }
+    }
+  }
 }
