@@ -37,5 +37,295 @@
       }
     }
   },
-  "result": null
+  "result": {
+    "day": "2026-12-29",
+    "new": {
+      "candidate": {
+        "css": "*{box-sizing:border-box}body{margin:0;background:#faf6eb;color:#203a3c;font:16px/1.5 system-ui}main{max-width:44rem;margin:auto;padding:clamp(12px,4vw,28px)}small{letter-spacing:.16em;font-weight:bold}h1{font: bold 1.7rem/1.15 Georgia,serif;margin:.4rem 0}button,input{font:inherit;border:1px solid #326563;border-radius:6px;padding:7px 11px;background:white;color:inherit}button{cursor:pointer}button:hover,button[aria-pressed=true]{background:#185654;color:white}button:disabled{opacity:.55;cursor:default}#choices,.line,#guess{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}input{min-width:0;flex:1}#choices,input{font:1.2rem Georgia,serif}section{background:#fff;border-left:4px solid #af5027;padding:10px 16px}strong{font: bold 1.45rem Georgia,serif;color:#853813}#hint{font-weight:bold}",
+        "html": "<main><small>HERODIAN · 1.281</small><h1>How far back can the accent go?</h1>\n<p>Choose a word and predict its acute. Count from the end. In these examples οι, υι and αι each count as one vowel group.</p>\n<div id=\"choices\"></div>\n<label for=\"inp\">Or enter one of these words, with or without accents</label>\n<div class=\"line\"><input lang=\"grc\" id=\"inp\" autocomplete=\"off\" spellcheck=\"false\"><button id=\"clear\">Reset</button></div>\n<div id=\"hint\"></div>\n<div id=\"guess\"><button>Antepenult</button><button>Penult</button><button>Final</button></div>\n<section aria-live=\"polite\"><strong id=\"answer\"></strong><div id=\"note\"></div></section>\n<p>Compare the Attic pair. Herodian says that lengthening the final α moves the acute from ἱέρεια to ἱερεία.</p></main>",
+        "js": "const q=s=>document.querySelector(s),field=q('#inp');\nconst rows=[['εὔνοια','οι',0],['πρόνοια','οι',0],['δύσπνοια','οι',0],['νεοία','οι',1],['ἅρπυια','υι',0],['ἄγυια','υι',0],['μητρυιά','υι',2],['σεληναία','αι',1],['ἁμαξαία','αι',1]];\nconst key=s=>s.trim().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase();\nconst buttons=Array.from(q('#guess').children);\nlet row;\nfunction choose(){\n row=rows.find(r=>key(r[0])===key(field.value));\n for(const b of q('#choices').children)b.setAttribute('aria-pressed',String(b.textContent===key(field.value)));\n buttons.forEach(b=>b.disabled=!row);\n q('#hint').textContent=row?row[1]+' in the penult · '+(row[2]?'long':'short')+' final α':'';\n q('#answer').textContent='';\n q('#note').textContent=row?'Where does the acute fall?':field.value.trim()?'Outside this selection. Choose a listed example.':'Choose a word to begin.';\n}\nfor(const [word] of rows){\n const b=document.createElement('button');b.lang='grc';b.textContent=key(word);\n b.onclick=()=>{field.value=b.textContent;choose()};q('#choices').append(b);\n}\nbuttons.forEach((b,i)=>b.onclick=()=>{\n if(!row)return;\n const [word,d,pos]=row;\n q('#answer').textContent=word+' · '+buttons[pos].textContent;\n q('#note').textContent=(i===pos?'Correct. ':'Try again. ')+(pos===0?'In this group of more than two syllables, short final α allows the acute three syllables from the end.':pos===2?'Herodian marks the long final α itself here. Compare νεοία, where long α leaves the acute on the penult.':'Long final α rules out the antepenult. Here the acute falls on '+d+'. Compare μητρυιά, accented on the final syllable.');\n});\nfield.oninput=choose;q('#clear').onclick=()=>{field.value='';choose();field.focus()};choose();"
+      },
+      "original": {
+        "english_translation": "Those which ought to be accented on the antepenult, the Attic writers, by lengthening the ‘α’, as in ἱέρεια, accent on the penult: ἱερεία. The monogenetic words in -α with contracted α, of more than two syllables, having the penult with the diphthong ‘οι’, are accented on the antepenult: εὔνοια, πρόνοια, ἄνοια, εὔχροια, δύσχροια, εὔπλοια, δύσπλοια, παλίρροια, ἀπόρροια, ὀρθόπνοια, δύσπνοια. Εὔβοια, an island, from Εὐβοίας. Herodotus (5, 31). There is also a place in Argos. There is also a city in Macedonia, to which those from the island, having landed among the Illyrians, were called Abantes. Μελίβοια, a city of Thessaly. Strabo in the ninth book. Περίβοια, Στενόβοια, Ἀλίνδοια, a city of Macedonia. Βέροια, a city of Macedonia, which they say Pheron founded, and that they themselves changed the ‘φ’ into ‘β’, as Φάλακρον into Βάλακρον, and Φίλιππον and Κεφαλῖνον. Others derive it from Βεροία, daughter of Βέρητος the Macedonian. There is also a city of Syria. Ἐλίξοια, an island of the Hyperboreans, not smaller than Sicily, beyond the river Carambyca. To which correspond ἔσσοια, τρίττοια, the sacrifice which was offered from three animals, or because the victims were of three kinds. But νεοία, having long ‘α’, is accented on the penult. The monogenetic words in -α with contracted α, of more than two syllables, having the penult with the diphthong ‘υι’, are accented on the antepenult: ἅρπυια, from ἅρπω, of which the derivative is ἁρπάζω. There is also a city in Illyria among the Encheleae, to which Baton, the charioteer of Amphiaraus, after his disappearance, migrated. Polybius. Εἰλείθυια and Εἰλήθυια; there is also a city of Egypt, Εἰληθυίας. Ὠρείθυια, αἴθυια, ἄγυια: Heracleon son of Glaucus says [they are] from ἄγω; but there is also [the view] that, as from ἅρπω comes ἅρπυια, from ὀρέγω comes ὄργυια—words which in the plural are accented on the acute. “into the middle of the ἄγυια” (Il. Υ 254), and “well-built” ‘along the ἀγυιάς’ (Ζ 391). Ἴδυια. But μητρυιά, having long ‘α’, is accented on the acute. The monogenetic words through -αια, having long ‘α’, are accented on the penult: σεληναία, ἁμαξαία, Γενηταία, a headland, as Apollonius (Argonaut. II",
+        "gadget_css": null,
+        "gadget_html": null,
+        "gadget_js": null,
+        "greek_text": "ἃ ὤφειλε προπαροξύνεσθαι, οἱ Ἀττικοὶ ἐκτείνοντες τὸ 'α' ὡς ἐν τῷ ἱέρεια ἱερεία παροξύνουσιν. Τὰ εἰς 'α' συνεσταλμένον μονογενῆ ὑπὲρ δύο συλλαβὰς παραλήγοντα τῇ 'οι' διφθόγγῳ προπαροξύνεται, εὔνοια, πρόνοια, ἄνοια, εὔχροια, δύσχροια, εὔπλοια, δύσπλοια, παλίρροια, ἀπόρροια, ὀρθόπνοια, δύσπνοια. Εὔβοια νῆσος, ἀπὸ Εὐβοίας. Ἡρόδοτος ( 5, 31). ἔστι καὶ τόπος ἐν Ἄργει. ἔστι καὶ πόλις ἐν Μακεδονίᾳ, εἰς ἣν οἱ ἀπὸ τῆς νήσου εἰς Ἰλλυριοὺς ἀποβάντες Ἄβαντες ἐκλήθησαν. Μελίβοια πόλις Θεσσαλίας. Στράβων ἐνάτῳ. Περίβοια, Στενόβοια, Ἀλίνδοια πόλις Μακεδονίας. Βέροια πόλις Μακεδονίας, ἣν Φέρωνα κτίσαι φασίν, αὐτοὺς δὲ τὸ 'φ' εἰς 'β' μεταποιεῖν, ὡς Φάλακρον Βάλακρον καὶ Βίλιππον καὶ Κεβαλῖνον. ἄλλοι ἀπὸ Βεροίας τοῦ Βέρητος τοῦ Μακεδόνος. ἔστι καὶ πόλις Συρίας. Ἐλίξοια νῆσος Ὑπερβορέων οὐκ ἐλάσσων Σικελίας ὑπὲρ ποταμοῦ Καραμβύκα. οἷς ἀκόλουθον τὸ ἔσσοια, τρίττοια ἡ θυσία, ἥτις ἐκ τριῶν ζῴων ἐθύετο ἢ ὅτι τριγενῆ ἦν τὰ θυόμενα. τὸ δὲ νεοία μακρὸν ἔχον τὸ 'α' παροξύνεται. Τὰ εἰς 'α' συνεσταλμένον μονογενῆ ὑπὲρ δύο συλλαβὰς παραλήγοντα τῇ 'υι' διφθόγγῳ προπαροξύνεται, ἅρπυια παρὰ τὸ ἅρπω, οὗ παραγωγὸν ἁρπάζω. ἔστι καὶ πόλις ἐν Ἰλλυρίᾳ παρ´ Ἐγχελέαις, εἰς ἣν Βάτων ὁ Ἀμφιαράου ἡνίοχος μετὰ τὸν ἀφανισμὸν αὐτοῦ ἀπῴκησε. Πολύβιος. Εἰλείθυια καὶ Εἰλήθυια· ἔστι καὶ Εἰληθυίας πόλις Αἰγυπτιακή. Ὠρείθυια, αἴθυια, ἄγυια· Ἡρακλέων ὁ Γλαύκου παρὰ τὸ ἄγω φησίν· ἔστι δὲ ὡς παρὰ τὸ ἅρπω ἅρπυια, ὀρέγω ὄργυια, ἃ πληθυντικῶς ὀξύνεται. «μέσην ἐς ἄγυιαν» (Il. Υ 254), «ἐϋκτιμένας» δὲ «κατ´ ἀγυιάς» (Ζ 391). Ἴδυια. τὸ δὲ μητρυιά μακρὸν ἔχον τὸ 'α' ὀξύνεται. Τὰ διὰ τοῦ 'αια' μονογενῆ μακρὸν ἔχοντα τὸ 'α' παροξύνεται, σεληναία, ἁμαξαία, Γενηταία ἄκρα ὡς Ἀπολλώνιος (Argonaut. II",
+        "id": 278,
+        "ref": "1.281"
+      },
+      "test_evidence": {
+        "actual": "connect-src form-action img-src | εὔνοια · Antepenult | νεοία · Penult | Try again. | μητρυιά · Final | ἅρπυια · Antepenult | σεληναία · Penult | Choose a word to begin. | True | εὔνοια · Antepenult | νεοία · Penult | Try again. | μητρυιά · Final | ἅρπυια · Antepenult | σεληναία · Penult | Choose a word to begin. | True | 0 | 0",
+        "assertions": [
+          {
+            "actual": "connect-src form-action img-src",
+            "case": "Enforced CSP",
+            "expected": "connect-src form-action img-src",
+            "passed": true
+          },
+          {
+            "actual": "εὔνοια · Antepenult",
+            "case": "960 short alpha",
+            "expected": "εὔνοια · Antepenult",
+            "passed": true
+          },
+          {
+            "actual": "νεοία · Penult",
+            "case": "960 ΝΕΟΙΑ",
+            "expected": "νεοία · Penult",
+            "passed": true
+          },
+          {
+            "actual": "Try again.",
+            "case": "960 wrong guess",
+            "expected": "Try again.",
+            "passed": true
+          },
+          {
+            "actual": "μητρυιά · Final",
+            "case": "960 μητρυιά",
+            "expected": "μητρυιά · Final",
+            "passed": true
+          },
+          {
+            "actual": "ἅρπυια · Antepenult",
+            "case": "960 ἅρπυια",
+            "expected": "ἅρπυια · Antepenult",
+            "passed": true
+          },
+          {
+            "actual": "σεληναία · Penult",
+            "case": "960 σεληναια",
+            "expected": "σεληναία · Penult",
+            "passed": true
+          },
+          {
+            "actual": "Choose a word to begin.",
+            "case": "960 empty reset",
+            "expected": "Choose a word to begin.",
+            "passed": true
+          },
+          {
+            "actual": "True",
+            "case": "960 fits",
+            "expected": "True",
+            "passed": true
+          },
+          {
+            "actual": "εὔνοια · Antepenult",
+            "case": "320 short alpha",
+            "expected": "εὔνοια · Antepenult",
+            "passed": true
+          },
+          {
+            "actual": "νεοία · Penult",
+            "case": "320 ΝΕΟΙΑ",
+            "expected": "νεοία · Penult",
+            "passed": true
+          },
+          {
+            "actual": "Try again.",
+            "case": "320 wrong guess",
+            "expected": "Try again.",
+            "passed": true
+          },
+          {
+            "actual": "μητρυιά · Final",
+            "case": "320 μητρυιά",
+            "expected": "μητρυιά · Final",
+            "passed": true
+          },
+          {
+            "actual": "ἅρπυια · Antepenult",
+            "case": "320 ἅρπυια",
+            "expected": "ἅρπυια · Antepenult",
+            "passed": true
+          },
+          {
+            "actual": "σεληναία · Penult",
+            "case": "320 σεληναια",
+            "expected": "σεληναία · Penult",
+            "passed": true
+          },
+          {
+            "actual": "Choose a word to begin.",
+            "case": "320 empty reset",
+            "expected": "Choose a word to begin.",
+            "passed": true
+          },
+          {
+            "actual": "True",
+            "case": "320 fits",
+            "expected": "True",
+            "passed": true
+          },
+          {
+            "actual": "0",
+            "case": "Script and console errors",
+            "expected": "0",
+            "passed": true
+          },
+          {
+            "actual": "0",
+            "case": "External requests reaching interceptor",
+            "expected": "0",
+            "passed": true
+          }
+        ],
+        "browser": "Chromium 154.0.8037.57",
+        "candidate_sha256": "86f232f380997a9adf1f7f43178f3b4156052bc3964bcfc251d187ca273df9ec",
+        "expected": "connect-src form-action img-src | εὔνοια · Antepenult | νεοία · Penult | Try again. | μητρυιά · Final | ἅρπυια · Antepenult | σεληναία · Penult | Choose a word to begin. | True | εὔνοια · Antepenult | νεοία · Penult | Try again. | μητρυιά · Final | ἅρπυια · Antepenult | σεληναία · Penult | Choose a word to begin. | True | 0 | 0",
+        "harness": "import sys,json,html,shutil\nfrom playwright.sync_api import sync_playwright\nfrom generate_site import gadget_srcdoc\nfrom cloud_gadgets import digest\nbundle=json.load(open(sys.argv[1]))\nwith sync_playwright() as pw:\n browser=pw.chromium.launch(executable_path=shutil.which('chromium'))\n for role in ('new','past'):\n  candidate=bundle[role]['candidate']\n  checks=[]; requests=[]; errors=[]\n  def check(case,expected,actual):\n   assert expected==actual,(case,expected,actual)\n   checks.append(dict(case=case,expected=expected,actual=actual,passed=True))\n  def mount(c):\n   page=browser.new_page(service_workers='block',viewport=dict(width=960,height=900))\n   page.route('**/*',lambda r:requests.append(1) or r.abort())\n   page.on('pageerror',lambda e:errors.append(1))\n   doc=html.escape(gadget_srcdoc(**c),quote=True)\n   page.set_content(f'<body style=\"margin:0\"><iframe class=\"gadget-frame\" sandbox=\"allow-scripts allow-forms\" style=\"width:100%;height:800px;border:none\" srcdoc=\"{doc}\"></iframe>')\n   return page,page.frames[1]\n  page,f=mount(dict(html='<form action=\"https://probe.invalid\"></form>',css='',js=\"\"\"\n  window.blocks=[];\n  document.addEventListener('securitypolicyviolation',e=>{if(e.disposition==='enforce')blocks.push(e.effectiveDirective)});\n  new Image().src='https://probe.invalid';\n  fetch('https://probe.invalid').catch(()=>{});\n  document.forms[0].submit();\n  \"\"\"))\n  f.wait_for_function('blocks.length>=3',timeout=4000)\n  check('Enforced CSP','connect-src form-action img-src',f.evaluate(\"blocks.sort().join(' ')\"))\n  page.close()\n  page,f=mount(candidate)\n  page.on('console',lambda m:errors.append(1) if m.type=='error' else None)\n  def visible(sel):\n   assert f.is_visible(sel)\n   return f.inner_text(sel)\n  for width in (960,320):\n   page.set_viewport_size(dict(width=width,height=900))\n   tag=str(width)+' '\n   if role=='new':\n    f.click('#choices button:first-child')\n    f.click('#guess button:first-child')\n    check(tag+'short alpha','εὔνοια · Antepenult',visible('#answer'))\n    for word,i,result in [('ΝΕΟΙΑ',1,'νεοία · Penult'),('μητρυιά',3,'μητρυιά · Final'),('ἅρπυια',1,'ἅρπυια · Antepenult'),('σεληναια',2,'σεληναία · Penult')]:\n     f.fill('#inp',word)\n     f.click(f'#guess button:nth-child({i})')\n     check(tag+word,result,visible('#answer'))\n     if word=='ΝΕΟΙΑ':check(tag+'wrong guess','Try again.',visible('#note')[:10])\n    f.click('#clear')\n    check(tag+'empty reset','Choose a word to begin.',f.input_value('#inp')+visible('#note'))\n   else:\n    for word,result in [('αρνειος','ἄρνειος / ἀρνειός / Ἀρνεῖος'),('ἀρνειόσ','ἀρνειός'),('Ἀρνεῖος','Ἀρνεῖος'),('ΣΠΕΡΧΕΙΟΣ','Σπερχειός'),('ξξξ','—')]:\n     f.fill('#inp',word)\n     f.press('#inp','Enter')\n     check(tag+word,result,visible('#acc'))\n    f.click('[data-w=\"παιδειος\"]')\n    check(tag+'boyish','παιδεῖος',visible('#acc'))\n    f.click('#btnClear')\n    check(tag+'empty reset','Type a Greek word first.',f.input_value('#inp')+visible('#rule'))\n   check(tag+'fits','True',str(f.evaluate('document.documentElement.scrollWidth<=innerWidth')))\n  page.close()\n  check('Script and console errors','0',str(len(errors)))\n  check('External requests reaching interceptor','0',str(len(requests)))\n  print(role,json.dumps(dict(browser='Chromium '+browser.version,interaction='Greek input, choices, reset and widths 960 and 320. Separate CSP probe.',expected=' | '.join(a['expected'] for a in checks),actual=' | '.join(a['actual'] for a in checks),assertions=checks,candidate_sha256=digest(candidate)),ensure_ascii=False))\n browser.close()\n",
+        "interaction": "Greek input, choices, reset and widths 960 and 320. Separate CSP probe.",
+        "review": {
+          "notes": "All nine examples match the passage. The exercise correctly distinguishes νεοία and μητρυιά despite their shared long final α. Independent Chromium rerun reproduced all 19 assertions, including both layouts, reset and CSP confinement.",
+          "reviewer": "aec7724c-aee0-4489-a417-5cf35c9d48c3"
+        }
+      }
+    },
+    "past": {
+      "candidate": {
+        "css": ":root{\n  --bg:#0f1220;\n  --panel:#171a2b;\n  --panel2:#1d2140;\n  --text:#e9ecff;\n  --muted:#b9c0ff;\n  --faint:#8b93d6;\n  --accent:#7cf0c5;\n  --accent2:#8aa7ff;\n  --danger:#ff7a90;\n  --border:rgba(255,255,255,.10);\n  --shadow: 0 10px 30px rgba(0,0,0,.35);\n  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace;\n  --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, \"Apple Color Emoji\", \"Segoe UI Emoji\";\n}\n*{box-sizing:border-box}\nbody{margin:0; font-family:var(--sans); background:radial-gradient(1200px 700px at 20% 0%, #1b1f3f 0%, var(--bg) 55%); color:var(--text)}\n.wrap{max-width:980px; margin:22px auto; padding:0 16px 28px}\n.hdr{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:14px}\nh1{font-size:22px; margin:0 0 6px; letter-spacing:.2px}\n.sub{margin:0; color:var(--muted); line-height:1.35; max-width:78ch}\n.gr{font-family: \"Noto Serif\", \"Times New Roman\", Georgia, serif; font-size:1.05em}\n.panel{background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border:1px solid var(--border); border-radius:14px; padding:14px; box-shadow:var(--shadow); margin:12px 0}\n.panel.out{padding:14px 14px 10px}\n.row{display:flex; gap:10px; align-items:center; flex-wrap:wrap}\n.row.small{margin-top:10px}\n.lbl{min-width:110px; color:var(--muted); font-weight:600}\n.inp{flex:1; min-width:260px; padding:10px 12px; border-radius:12px; border:1px solid var(--border); background:rgba(0,0,0,.25); color:var(--text); outline:none; font-size:16px}\n.inp:focus{border-color:rgba(124,240,197,.55); box-shadow:0 0 0 3px rgba(124,240,197,.12)}\n.btn{padding:10px 12px; border-radius:12px; border:1px solid rgba(255,255,255,.14); background:rgba(124,240,197,.14); color:var(--text); cursor:pointer; font-weight:700}\n.btn:hover{background:rgba(124,240,197,.20)}\n.btn.ghost{background:rgba(255,255,255,.06)}\n.btn.ghost:hover{background:rgba(255,255,255,.10)}\n.hint{color:var(--muted); line-height:1.35}\n.chips{display:flex; flex-wrap:wrap; gap:8px}\n.chip{border:1px solid var(--border); background:rgba(138,167,255,.10); color:var(--text); padding:7px 10px; border-radius:999px; cursor:pointer; font-family:var(--mono); font-size:13px}\n.chip:hover{background:rgba(138,167,255,.16)}\nh2{margin:0 0 10px; font-size:16px; color:var(--muted); letter-spacing:.2px}\n.grid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px}\n.card{border:1px solid var(--border); border-radius:12px; padding:10px 12px; background:rgba(0,0,0,.18)}\n.card.big{grid-column:1 / -1; background:rgba(124,240,197,.08)}\n.k{color:var(--faint); font-size:12px; text-transform:uppercase; letter-spacing:.12em; margin-bottom:6px}\n.v{font-size:16px}\n.v.big{font-size:22px; font-weight:800; letter-spacing:.2px}\n.note{margin-top:8px; color:var(--muted); font-size:13px; line-height:1.35}\n.note strong{color:var(--text)}\ndetails.panel.mini{padding:10px 12px}\ndetails summary{cursor:pointer; color:var(--muted); font-weight:700}\n.miniBody{margin-top:8px; color:var(--muted); line-height:1.45}\n.miniBody ol{margin:8px 0 0 18px; padding:0}\n.ftr{margin-top:10px; color:var(--muted)}\n@media (max-width:720px){\n  .grid{grid-template-columns:1fr}\n  .lbl{min-width:auto}\n}\n.inp{min-width:0;width:100%}.v{overflow-wrap:anywhere}.row>*{max-width:100%}@media(max-width:420px){.wrap{padding:0 12px}.inp{flex-basis:100%}.hdr{display:block}.panel{padding:12px}}\n",
+        "html": "<div class=\"wrap\">\n  <header class=\"hdr\">\n    <div>\n      <h1>Herodian’s <span class=\"gr\">-ειος</span> Example Explorer</h1>\n      <p class=\"sub\">Type a Greek word in <span class=\"gr\">-ειος</span> (or pick an example). Explore attested forms in Herodian (1.135). Unknown spellings receive no guessed accent.</p>\n    </div>\n  </header>\n\n  <section class=\"panel\">\n    <div class=\"row\">\n      <label class=\"lbl\" for=\"inp\">Greek input</label>\n      <input id=\"inp\" class=\"inp\" type=\"text\" spellcheck=\"false\" autocomplete=\"off\" placeholder=\"e.g. γλαυκειος / Σπερχειος / ανδρειος / οικειος\" />\n      <button id=\"btnGo\" class=\"btn\">Look up</button>\n      <button id=\"btnClear\" class=\"btn ghost\" title=\"Clear\">Clear</button>\n    </div>\n\n    <div class=\"row small\">\n      <div class=\"hint\">\n        <strong>How to use:</strong> Enter one attested example, with or without accents. Breathings and case are ignored. An exact accent can select a reading; the output preserves the passage’s forms. Unaccented αρνειος has three possible readings, all shown together. Unknown words are not inferred.\n      </div>\n    </div>\n\n    <div class=\"row\">\n      <div class=\"chips\" aria-label=\"Examples\">\n        <button class=\"chip\" data-w=\"γλαυκειος\">γλαυκειος</button>\n        <button class=\"chip\" data-w=\"δουλειος\">δουλειος</button>\n        <button class=\"chip\" data-w=\"χρυσειος\">χρυσειος</button>\n        <button class=\"chip\" data-w=\"Σπερχειος\">Σπερχειος</button>\n        <button class=\"chip\" data-w=\"Αλφειος\">Αλφειος</button>\n        <button class=\"chip\" data-w=\"παιδειος\">παιδειος</button>\n        <button class=\"chip\" data-w=\"Αργειος\">Αργειος</button>\n        <button class=\"chip\" data-w=\"οικειος\">οικειος</button>\n        <button class=\"chip\" data-w=\"αφνειος\">αφνειος</button>\n      </div>\n    </div>\n  </section>\n\n  <section class=\"panel out\">\n    <h2>Output</h2>\n    <div class=\"grid\">\n      <div class=\"card\">\n        <div class=\"k\">Normalized</div>\n        <div id=\"norm\" class=\"v gr\">—</div>\n      </div>\n      <div class=\"card\">\n        <div class=\"k\">Scope</div>\n        <div id=\"syll\" class=\"v gr\">—</div>\n      </div>\n      <div class=\"card\">\n        <div class=\"k\">Passage explanation</div>\n        <div id=\"rule\" class=\"v\">—</div>\n      </div>\n      <div class=\"card big\">\n        <div class=\"k\">Attested form(s)</div>\n        <div id=\"acc\" class=\"v gr big\">—</div>\n        <div id=\"warn\" class=\"note\"> </div>\n      </div>\n    </div>\n\n    <details class=\"panel mini\">\n      <summary>What does the passage distinguish?</summary>\n      <div class=\"miniBody\">\n        <ol>\n          <li>Trisyllabic adjectives with a long first syllable have antepenult acute, subject to the passage’s η and local-sense exclusions.</li>\n          <li>Trisyllabic proper names and most river names have final acute, with named exceptions Ἀρνεῖος and Δαρεῖος.</li>\n          <li>The impure-α group has penult circumflex when two consonants follow and the word does not denote a body part: ἀνδρεῖος, Ἀργεῖος, Καδμεῖος, Βακχεῖος.</li>\n          <li>Three-gender non-ethnic forms beginning with a short syllable have antepenult acute, as in βρότειος and τέλειος.</li>\n        </ol><p>These conditions cannot be established from capitalization alone. This explorer gives only forms explicitly cited in this passage, including παιδεῖος, local-sense forms, pleonastic forms and the ambiguous ἄρνειος / ἀρνειός / Ἀρνεῖος.</p>\n      </div>\n    </details>\n  </section>\n\n  <footer class=\"ftr\">\n    <div class=\"note\">Passage-bounded reading aid. No accent prediction for unattested input.</div>\n  </footer>\n</div>",
+        "js": "const $=s=>document.querySelector(s);\nconst inp=$('#inp');\nconst plain=s=>s.trim().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/ς/g,'σ');\nconst groups=[\n[['γλαύκειος','δούλειος','χρύσειος','δούρειος','χοίρειος','Κούρειος','ἄρνειος','κνίδειος','σίδειος'],'Adjectives: antepenult acute, with the stated quantity and exclusion conditions.'],\n[['Ὀλμειός','Ὀρνειός','Σπερχειός','Σπονδειός','Ἀζειός','Ἀλφειός','Πηνειός','Κητειός','Ἐπειός'],'Proper names / river names: final acute in these cited examples.'],\n[['παιδεῖος'],'Special item: παιδεῖος (boyish), penult circumflex.'],\n[['ἀρνειός','ἀμνειός','φατειός'],'Pleonastic diphthong: final acute in the cited form.'],\n[['ἀφνειός'],'Explicit final-accented example.'],\n[['οἰκεῖος','ἀστεῖος','ἀγρεῖος'],'Local-sense forms excluded from the opening antepenult group; these cited forms have penult circumflex.'],\n[['Ἀρνεῖος','Δαρεῖος'],'Named exceptions: penult circumflex.'],\n[['βρότειος','τέλειος','φλόγειος','λύκειος','βόειος','γέγειος'],'Three-gender, non-ethnic forms beginning with a short syllable: antepenult acute.'],\n[['ἀνδρεῖος','Ἀργεῖος','Καδμεῖος','Βακχεῖος'],'Impure α with two following consonants, excluding body-part meanings: penult circumflex.'],\n[['ἀχρεῖος'],'The passage says the poet also circumflexed this form.']\n];\nconst examples=groups.flatMap(([words,note])=>words.map(word=>({word,note})));\nfunction render(){\n const raw=inp.value.trim().normalize('NFC'), k=plain(raw);\n $('#norm').textContent=raw||'—';$('#syll').textContent='Attested examples only';$('#warn').textContent='';\n if(!k){$('#rule').textContent='Type a Greek word first.';$('#acc').textContent='—';return;}\n let matches=examples.filter(e=>plain(e.word)===k);\n const hasAccent=/[\\u0300\\u0301\\u0342]/u.test(raw.normalize('NFD'));\n if(matches.length>1&&hasAccent){\n   const accents=s=>s.normalize('NFD').replace(/[\\u0313\\u0314]/g,'').toLowerCase().replace(/ς/g,'σ');\n   const exact=matches.filter(e=>accents(e.word)===accents(raw));\n   if(exact.length)matches=exact;\n }\n if(!matches.length){$('#rule').textContent='No attested match in this passage; no accent guessed.';$('#acc').textContent='—';return;}\n $('#acc').textContent=matches.map(e=>e.word).join(' / ');\n $('#rule').textContent=matches.map(e=>e.note).join(' ');\n if(matches.length>1)$('#warn').textContent=(hasAccent?'Accent does not select a reading. ':'Ambiguous without an accent. ')+'ἄρνειος (adjective), ἀρνειός (pleonastic form), Ἀρνεῖος (proper name). Capitalization alone does not decide the reading.';\n}\n$('#btnGo').addEventListener('click',render);\n$('#btnClear').addEventListener('click',()=>{inp.value='';render();inp.focus();});\ninp.addEventListener('keydown',e=>{if(e.key==='Enter')render();});\ndocument.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{inp.value=b.dataset.w;render();inp.focus();}));\nrender();\n"
+      },
+      "original": {
+        "english_translation": "The trisyllabic adjectival forms in -ειος that have the first syllable long by nature or by position—except those that have η, about which it has been stated, and those that have a local sense—are accented with the antepenult: γλαύκειος, δούλειος, χρύσειος, δούρειος, χοίρειος, Κούρειος, ἄρνειος, κνίδειος, σίδειος. Ὀλμειός, Ὀρνειός, Σπερχειός, Σπονδειός, Ἀζειός, a people of the Troad, who are also called Ἀζειῶται, are, as proper names, accented on the ultima. παιδεῖος, meaning ‘boyish’, has the circumflex on the penult. ἀρνειός acquired the ει diphthong by pleonasm; for the genitive ἀρνός is transferred to the nominative as ἀρνός, and by pleonasm of ει it becomes ἀρνειός, as ἀμνός becomes ἀμνειός. ἀφνειός too is accented on the ultima. οἰκεῖος, ἀστεῖος, ἀγρεῖος have a local sense. The trisyllabic proper names in -ειος, and most names of rivers, are accented on the ultima: Σπερχειός, Ἀλφειός, Πηνειός, Κητειός, Ἐπειός, a king and a people. Thus Homer speaks of the Ἠλεῖοι. And thus too were those in Δουλίχιον called, as Epaphroditus cites Aristarchus as interpreting it so. Ἀρνεῖος and Δαρεῖος have the circumflex on the penult. The three-gender forms in -ειος that are not ethnics are accented with the antepenult, if they begin with a short syllable: βρότειος, τέλειος, φλόγειος, λύκειος, βόειος, γέγειος, with pleonasm of γ from γέα. Ἐπειός is a proper name. φατειός acquired the diphthong by pleonasm. The forms in -ειος that in the first syllable have an impure α, with two consonants following, and that do not signify a bodily part, have the circumflex on the penult: ἀνδρεῖος, Ἀργεῖος, Καδμεῖος, Βακχεῖος. Similarly to these, ἀχρεῖος too in the poet is circumflexed. Dionysius, however, also…",
+        "gadget_css": ":root{\n  --bg:#0f1220;\n  --panel:#171a2b;\n  --panel2:#1d2140;\n  --text:#e9ecff;\n  --muted:#b9c0ff;\n  --faint:#8b93d6;\n  --accent:#7cf0c5;\n  --accent2:#8aa7ff;\n  --danger:#ff7a90;\n  --border:rgba(255,255,255,.10);\n  --shadow: 0 10px 30px rgba(0,0,0,.35);\n  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace;\n  --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, \"Apple Color Emoji\", \"Segoe UI Emoji\";\n}\n*{box-sizing:border-box}\nbody{margin:0; font-family:var(--sans); background:radial-gradient(1200px 700px at 20% 0%, #1b1f3f 0%, var(--bg) 55%); color:var(--text)}\n.wrap{max-width:980px; margin:22px auto; padding:0 16px 28px}\n.hdr{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:14px}\nh1{font-size:22px; margin:0 0 6px; letter-spacing:.2px}\n.sub{margin:0; color:var(--muted); line-height:1.35; max-width:78ch}\n.gr{font-family: \"Noto Serif\", \"Times New Roman\", Georgia, serif; font-size:1.05em}\n.panel{background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border:1px solid var(--border); border-radius:14px; padding:14px; box-shadow:var(--shadow); margin:12px 0}\n.panel.out{padding:14px 14px 10px}\n.row{display:flex; gap:10px; align-items:center; flex-wrap:wrap}\n.row.small{margin-top:10px}\n.lbl{min-width:110px; color:var(--muted); font-weight:600}\n.inp{flex:1; min-width:260px; padding:10px 12px; border-radius:12px; border:1px solid var(--border); background:rgba(0,0,0,.25); color:var(--text); outline:none; font-size:16px}\n.inp:focus{border-color:rgba(124,240,197,.55); box-shadow:0 0 0 3px rgba(124,240,197,.12)}\n.btn{padding:10px 12px; border-radius:12px; border:1px solid rgba(255,255,255,.14); background:rgba(124,240,197,.14); color:var(--text); cursor:pointer; font-weight:700}\n.btn:hover{background:rgba(124,240,197,.20)}\n.btn.ghost{background:rgba(255,255,255,.06)}\n.btn.ghost:hover{background:rgba(255,255,255,.10)}\n.hint{color:var(--muted); line-height:1.35}\n.chips{display:flex; flex-wrap:wrap; gap:8px}\n.chip{border:1px solid var(--border); background:rgba(138,167,255,.10); color:var(--text); padding:7px 10px; border-radius:999px; cursor:pointer; font-family:var(--mono); font-size:13px}\n.chip:hover{background:rgba(138,167,255,.16)}\nh2{margin:0 0 10px; font-size:16px; color:var(--muted); letter-spacing:.2px}\n.grid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px}\n.card{border:1px solid var(--border); border-radius:12px; padding:10px 12px; background:rgba(0,0,0,.18)}\n.card.big{grid-column:1 / -1; background:rgba(124,240,197,.08)}\n.k{color:var(--faint); font-size:12px; text-transform:uppercase; letter-spacing:.12em; margin-bottom:6px}\n.v{font-size:16px}\n.v.big{font-size:22px; font-weight:800; letter-spacing:.2px}\n.note{margin-top:8px; color:var(--muted); font-size:13px; line-height:1.35}\n.note strong{color:var(--text)}\ndetails.panel.mini{padding:10px 12px}\ndetails summary{cursor:pointer; color:var(--muted); font-weight:700}\n.miniBody{margin-top:8px; color:var(--muted); line-height:1.45}\n.miniBody ol{margin:8px 0 0 18px; padding:0}\n.ftr{margin-top:10px; color:var(--muted)}\n@media (max-width:720px){\n  .grid{grid-template-columns:1fr}\n  .lbl{min-width:auto}\n}\n.inp{min-width:0;width:100%}.v{overflow-wrap:anywhere}.row>*{max-width:100%}@media(max-width:420px){.wrap{padding:0 12px}.inp{flex-basis:100%}.hdr{display:block}.panel{padding:12px}}\n",
+        "gadget_html": "<div class=\"wrap\">\n  <header class=\"hdr\">\n    <div>\n      <h1>Herodian’s <span class=\"gr\">-ειος</span> Example Explorer</h1>\n      <p class=\"sub\">Type a Greek word in <span class=\"gr\">-ειος</span> (or pick an example). Explore attested forms in Herodian (1.135). Unknown spellings receive no guessed accent.</p>\n    </div>\n  </header>\n\n  <section class=\"panel\">\n    <div class=\"row\">\n      <label class=\"lbl\" for=\"inp\">Greek input</label>\n      <input id=\"inp\" class=\"inp\" type=\"text\" spellcheck=\"false\" autocomplete=\"off\" placeholder=\"e.g. γλαυκειος / Σπερχειος / ανδρειος / οικειος\" />\n      <button id=\"btnGo\" class=\"btn\">Look up</button>\n      <button id=\"btnClear\" class=\"btn ghost\" title=\"Clear\">Clear</button>\n    </div>\n\n    <div class=\"row small\">\n      <div class=\"hint\">\n        <strong>How to use:</strong> Enter one attested example, with or without accents. Breathings, accents and case are ignored for matching; the output preserves the passage’s forms. Unaccented αρνειος has three possible readings, all shown together. Unknown words are not inferred.\n      </div>\n    </div>\n\n    <div class=\"row\">\n      <div class=\"chips\" aria-label=\"Examples\">\n        <button class=\"chip\" data-w=\"γλαυκειος\">γλαυκειος</button>\n        <button class=\"chip\" data-w=\"δουλειος\">δουλειος</button>\n        <button class=\"chip\" data-w=\"χρυσειος\">χρυσειος</button>\n        <button class=\"chip\" data-w=\"Σπερχειος\">Σπερχειος</button>\n        <button class=\"chip\" data-w=\"Αλφειος\">Αλφειος</button>\n        <button class=\"chip\" data-w=\"παιδειος\">παιδειος</button>\n        <button class=\"chip\" data-w=\"Αργειος\">Αργειος</button>\n        <button class=\"chip\" data-w=\"οικειος\">οικειος</button>\n        <button class=\"chip\" data-w=\"αφνειος\">αφνειος</button>\n      </div>\n    </div>\n  </section>\n\n  <section class=\"panel out\">\n    <h2>Output</h2>\n    <div class=\"grid\">\n      <div class=\"card\">\n        <div class=\"k\">Normalized</div>\n        <div id=\"norm\" class=\"v gr\">—</div>\n      </div>\n      <div class=\"card\">\n        <div class=\"k\">Scope</div>\n        <div id=\"syll\" class=\"v gr\">—</div>\n      </div>\n      <div class=\"card\">\n        <div class=\"k\">Passage explanation</div>\n        <div id=\"rule\" class=\"v\">—</div>\n      </div>\n      <div class=\"card big\">\n        <div class=\"k\">Attested form(s)</div>\n        <div id=\"acc\" class=\"v gr big\">—</div>\n        <div id=\"warn\" class=\"note\"> </div>\n      </div>\n    </div>\n\n    <details class=\"panel mini\">\n      <summary>What does the passage distinguish?</summary>\n      <div class=\"miniBody\">\n        <ol>\n          <li>Trisyllabic adjectives with a long first syllable have antepenult acute, subject to the passage’s η and local-sense exclusions.</li>\n          <li>Trisyllabic proper names and most river names have final acute, with named exceptions Ἀρνεῖος and Δαρεῖος.</li>\n          <li>The impure-α group has penult circumflex when two consonants follow and the word does not denote a body part: ἀνδρεῖος, Ἀργεῖος, Καδμεῖος, Βακχεῖος.</li>\n          <li>Three-gender non-ethnic forms beginning with a short syllable have antepenult acute, as in βρότειος and τέλειος.</li>\n        </ol><p>These conditions cannot be established from capitalization alone. This explorer gives only forms explicitly cited in this passage, including παιδεῖος, local-sense forms, pleonastic forms and the ambiguous ἄρνειος / ἀρνειός / Ἀρνεῖος.</p>\n      </div>\n    </details>\n  </section>\n\n  <footer class=\"ftr\">\n    <div class=\"note\">Passage-bounded reading aid. No accent prediction for unattested input.</div>\n  </footer>\n</div>",
+        "gadget_js": "const $=s=>document.querySelector(s);\nconst inp=$('#inp');\nconst plain=s=>s.trim().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().replace(/ς/g,'σ');\nconst groups=[\n[['γλαύκειος','δούλειος','χρύσειος','δούρειος','χοίρειος','Κούρειος','ἄρνειος','κνίδειος','σίδειος'],'Adjectives: antepenult acute, with the stated quantity and exclusion conditions.'],\n[['Ὀλμειός','Ὀρνειός','Σπερχειός','Σπονδειός','Ἀζειός','Ἀλφειός','Πηνειός','Κητειός','Ἐπειός'],'Proper names / river names: final acute in these cited examples.'],\n[['παιδεῖος'],'Special item: παιδεῖος (boyish), penult circumflex.'],\n[['ἀρνειός','ἀμνειός','φατειός'],'Pleonastic diphthong: final acute in the cited form.'],\n[['ἀφνειός'],'Explicit final-accented example.'],\n[['οἰκεῖος','ἀστεῖος','ἀγρεῖος'],'Local-sense forms excluded from the opening antepenult group; these cited forms have penult circumflex.'],\n[['Ἀρνεῖος','Δαρεῖος'],'Named exceptions: penult circumflex.'],\n[['βρότειος','τέλειος','φλόγειος','λύκειος','βόειος','γέγειος'],'Three-gender, non-ethnic forms beginning with a short syllable: antepenult acute.'],\n[['ἀνδρεῖος','Ἀργεῖος','Καδμεῖος','Βακχεῖος'],'Impure α with two following consonants, excluding body-part meanings: penult circumflex.'],\n[['ἀχρεῖος'],'The passage says the poet also circumflexed this form.']\n];\nconst examples=groups.flatMap(([words,note])=>words.map(word=>({word,note})));\nfunction render(){\n const raw=inp.value.trim().normalize('NFC'), k=plain(raw);\n $('#norm').textContent=raw||'—';$('#syll').textContent='Attested examples only';$('#warn').textContent='';\n if(!k){$('#rule').textContent='Type a Greek word first.';$('#acc').textContent='—';return;}\n let matches=examples.filter(e=>plain(e.word)===k);\n const hasAccent=/[\\u0300\\u0301\\u0342]/u.test(raw.normalize('NFD'));\n if(matches.length>1&&hasAccent){\n   const accents=s=>s.normalize('NFD').replace(/[\\u0313\\u0314]/g,'').toLowerCase();\n   const exact=matches.filter(e=>accents(e.word)===accents(raw));\n   if(exact.length)matches=exact;\n }\n if(!matches.length){$('#rule').textContent='No attested match in this passage; no accent guessed.';$('#acc').textContent='—';return;}\n $('#acc').textContent=matches.map(e=>e.word).join(' / ');\n $('#rule').textContent=matches.map(e=>e.note).join(' ');\n if(matches.length>1)$('#warn').textContent='Ambiguous without an accent: ἄρνειος (adjective), ἀρνειός (pleonastic form), Ἀρνεῖος (proper name). Capitalization alone does not decide the reading.';\n}\n$('#btnGo').addEventListener('click',render);\n$('#btnClear').addEventListener('click',()=>{inp.value='';render();inp.focus();});\ninp.addEventListener('keydown',e=>{if(e.key==='Enter')render();});\ndocument.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{inp.value=b.dataset.w;render();inp.focus();}));\nrender();\n",
+        "greek_text": "Τὰ εἰς 'ειος' ἐπιθετικὰ τρισύλλαβα ἔχοντα τὴν πρώτην φύσει ἢ θέσει μακρὰν πλὴν τῶν ἐχόντων τὸ 'η', περὶ ὧν εἴρηται, καὶ τῶν ἐχόντων ἔννοιαν τοπικὴν προπαροξύνονται, γλαύκειος, δούλειος, χρύσειος, δούρειος, χοίρειος, Κούρειος, ἄρνειος, κνίδειος, σίδειος. τὸ μέντοι Ὀλμειός, Ὀρνειός, Σπερχειός, Σπονδειός, Ἀζειός ἔθνος τῆς Τρῳάδος, ὃ καὶ Ἀζειῶται, ὡς κύρια ὀξύνεται. τὸ δὲ παιδεῖος ὁ παιδικὸς προπερισπᾶται. τὸ δὲ ἀρνειός κατὰ πλεονασμὸν ἔσχε τὴν 'ει' δίφθογγον· ἡ γὰρ ἀρνός γενικὴ μετάγεται εἰς εὐθεῖαν ὡς ἀρνός καὶ κατὰ πλεονασμὸν τῆς 'ει' γίνεται ἀρνειός ὡς ἀμνός ἀμνειός. καὶ τὸ ἀφνειός δὲ ὀξύνεται. τὸ δὲ οἰκεῖος, ἀστεῖος, ἀγρεῖος τοπικὴν ἔχουσιν ἔννοιαν. Τὰ εἰς 'ειος' τρισύλλαβα κύρια καὶ τὰ πλείω ὀνόματα ποταμῶν ὀξύνεται, Σπερχειός, Ἀλφειός, Πηνειός, Κητειός, Ἐπειός βασιλεὺς καὶ ἔθνος. οὕτως Ὅμηρος τοὺς Ἠλείους φησί. οὕτως δὲ ἐλέγοντο καὶ οἱ ἐν τῷ Δουλιχίῳ ὡς Ἐπαφρόδιτος παρατιθεὶς τὸν Ἀρίσταρχον ἐκδεχόμενον οὕτως. τὸ δὲ Ἀρνεῖος καὶ Δαρεῖος προπερισπῶνται. Τὰ εἰς 'ειος' τριγενῆ μὴ ἐθνικὰ προπαροξύνεται, εἰ ἀπὸ βραχείας ἄρχοιτο, βρότειος, τέλειος, φλόγειος, λύκειος, βόειος, γέγειος πλεονασμῷ τοῦ 'γ' ἀπὸ τοῦ γέα. τὸ δὲ Ἐπειός κύριον. τὸ δὲ φατειός κατὰ πλεονασμὸν ἔσχε τὴν δίφθογγον. * Τὰ εἰς 'ειος' ἐν τῇ πρώτῃ συλλαβῇ ἔχοντα τὸ 'α' μὴ καθαρὸν ἐπιφερομένων δύο συμφώνων μὴ σημαίνοντα μέρος σωματικὸν προπερισπᾶται, ἀνδρεῖος, Ἀργεῖος, Καδμεῖος, Βακχεῖος. τούτοις ὁμοίως καὶ τὸ ἀχρεῖος παρὰ τῷ ποιητῇ περιεσπάσθη. Διονύσιος μέντοι καὶ",
+        "id": 132,
+        "ref": "1.135"
+      },
+      "test_evidence": {
+        "actual": "connect-src form-action img-src | ἄρνειος / ἀρνειός / Ἀρνεῖος | ἀρνειός | Ἀρνεῖος | Σπερχειός | — | παιδεῖος | Type a Greek word first. | True | ἄρνειος / ἀρνειός / Ἀρνεῖος | ἀρνειός | Ἀρνεῖος | Σπερχειός | — | παιδεῖος | Type a Greek word first. | True | 0 | 0",
+        "assertions": [
+          {
+            "actual": "connect-src form-action img-src",
+            "case": "Enforced CSP",
+            "expected": "connect-src form-action img-src",
+            "passed": true
+          },
+          {
+            "actual": "ἄρνειος / ἀρνειός / Ἀρνεῖος",
+            "case": "960 αρνειος",
+            "expected": "ἄρνειος / ἀρνειός / Ἀρνεῖος",
+            "passed": true
+          },
+          {
+            "actual": "ἀρνειός",
+            "case": "960 ἀρνειόσ",
+            "expected": "ἀρνειός",
+            "passed": true
+          },
+          {
+            "actual": "Ἀρνεῖος",
+            "case": "960 Ἀρνεῖος",
+            "expected": "Ἀρνεῖος",
+            "passed": true
+          },
+          {
+            "actual": "Σπερχειός",
+            "case": "960 ΣΠΕΡΧΕΙΟΣ",
+            "expected": "Σπερχειός",
+            "passed": true
+          },
+          {
+            "actual": "—",
+            "case": "960 ξξξ",
+            "expected": "—",
+            "passed": true
+          },
+          {
+            "actual": "παιδεῖος",
+            "case": "960 boyish",
+            "expected": "παιδεῖος",
+            "passed": true
+          },
+          {
+            "actual": "Type a Greek word first.",
+            "case": "960 empty reset",
+            "expected": "Type a Greek word first.",
+            "passed": true
+          },
+          {
+            "actual": "True",
+            "case": "960 fits",
+            "expected": "True",
+            "passed": true
+          },
+          {
+            "actual": "ἄρνειος / ἀρνειός / Ἀρνεῖος",
+            "case": "320 αρνειος",
+            "expected": "ἄρνειος / ἀρνειός / Ἀρνεῖος",
+            "passed": true
+          },
+          {
+            "actual": "ἀρνειός",
+            "case": "320 ἀρνειόσ",
+            "expected": "ἀρνειός",
+            "passed": true
+          },
+          {
+            "actual": "Ἀρνεῖος",
+            "case": "320 Ἀρνεῖος",
+            "expected": "Ἀρνεῖος",
+            "passed": true
+          },
+          {
+            "actual": "Σπερχειός",
+            "case": "320 ΣΠΕΡΧΕΙΟΣ",
+            "expected": "Σπερχειός",
+            "passed": true
+          },
+          {
+            "actual": "—",
+            "case": "320 ξξξ",
+            "expected": "—",
+            "passed": true
+          },
+          {
+            "actual": "παιδεῖος",
+            "case": "320 boyish",
+            "expected": "παιδεῖος",
+            "passed": true
+          },
+          {
+            "actual": "Type a Greek word first.",
+            "case": "320 empty reset",
+            "expected": "Type a Greek word first.",
+            "passed": true
+          },
+          {
+            "actual": "True",
+            "case": "320 fits",
+            "expected": "True",
+            "passed": true
+          },
+          {
+            "actual": "0",
+            "case": "Script and console errors",
+            "expected": "0",
+            "passed": true
+          },
+          {
+            "actual": "0",
+            "case": "External requests reaching interceptor",
+            "expected": "0",
+            "passed": true
+          }
+        ],
+        "browser": "Chromium 154.0.8037.57",
+        "candidate_sha256": "27defaa20d4ce6d271959bc9fa7ac75d487e85cd3eb0220f4dc1af1cdc6aaf02",
+        "expected": "connect-src form-action img-src | ἄρνειος / ἀρνειός / Ἀρνεῖος | ἀρνειός | Ἀρνεῖος | Σπερχειός | — | παιδεῖος | Type a Greek word first. | True | ἄρνειος / ἀρνειός / Ἀρνεῖος | ἀρνειός | Ἀρνεῖος | Σπερχειός | — | παιδεῖος | Type a Greek word first. | True | 0 | 0",
+        "harness": "import sys,json,html,shutil\nfrom playwright.sync_api import sync_playwright\nfrom generate_site import gadget_srcdoc\nfrom cloud_gadgets import digest\nbundle=json.load(open(sys.argv[1]))\nwith sync_playwright() as pw:\n browser=pw.chromium.launch(executable_path=shutil.which('chromium'))\n for role in ('new','past'):\n  candidate=bundle[role]['candidate']\n  checks=[]; requests=[]; errors=[]\n  def check(case,expected,actual):\n   assert expected==actual,(case,expected,actual)\n   checks.append(dict(case=case,expected=expected,actual=actual,passed=True))\n  def mount(c):\n   page=browser.new_page(service_workers='block',viewport=dict(width=960,height=900))\n   page.route('**/*',lambda r:requests.append(1) or r.abort())\n   page.on('pageerror',lambda e:errors.append(1))\n   doc=html.escape(gadget_srcdoc(**c),quote=True)\n   page.set_content(f'<body style=\"margin:0\"><iframe class=\"gadget-frame\" sandbox=\"allow-scripts allow-forms\" style=\"width:100%;height:800px;border:none\" srcdoc=\"{doc}\"></iframe>')\n   return page,page.frames[1]\n  page,f=mount(dict(html='<form action=\"https://probe.invalid\"></form>',css='',js=\"\"\"\n  window.blocks=[];\n  document.addEventListener('securitypolicyviolation',e=>{if(e.disposition==='enforce')blocks.push(e.effectiveDirective)});\n  new Image().src='https://probe.invalid';\n  fetch('https://probe.invalid').catch(()=>{});\n  document.forms[0].submit();\n  \"\"\"))\n  f.wait_for_function('blocks.length>=3',timeout=4000)\n  check('Enforced CSP','connect-src form-action img-src',f.evaluate(\"blocks.sort().join(' ')\"))\n  page.close()\n  page,f=mount(candidate)\n  page.on('console',lambda m:errors.append(1) if m.type=='error' else None)\n  def visible(sel):\n   assert f.is_visible(sel)\n   return f.inner_text(sel)\n  for width in (960,320):\n   page.set_viewport_size(dict(width=width,height=900))\n   tag=str(width)+' '\n   if role=='new':\n    f.click('#choices button:first-child')\n    f.click('#guess button:first-child')\n    check(tag+'short alpha','εὔνοια · Antepenult',visible('#answer'))\n    for word,i,result in [('ΝΕΟΙΑ',1,'νεοία · Penult'),('μητρυιά',3,'μητρυιά · Final'),('ἅρπυια',1,'ἅρπυια · Antepenult'),('σεληναια',2,'σεληναία · Penult')]:\n     f.fill('#inp',word)\n     f.click(f'#guess button:nth-child({i})')\n     check(tag+word,result,visible('#answer'))\n     if word=='ΝΕΟΙΑ':check(tag+'wrong guess','Try again.',visible('#note')[:10])\n    f.click('#clear')\n    check(tag+'empty reset','Choose a word to begin.',f.input_value('#inp')+visible('#note'))\n   else:\n    for word,result in [('αρνειος','ἄρνειος / ἀρνειός / Ἀρνεῖος'),('ἀρνειόσ','ἀρνειός'),('Ἀρνεῖος','Ἀρνεῖος'),('ΣΠΕΡΧΕΙΟΣ','Σπερχειός'),('ξξξ','—')]:\n     f.fill('#inp',word)\n     f.press('#inp','Enter')\n     check(tag+word,result,visible('#acc'))\n    f.click('[data-w=\"παιδειος\"]')\n    check(tag+'boyish','παιδεῖος',visible('#acc'))\n    f.click('#btnClear')\n    check(tag+'empty reset','Type a Greek word first.',f.input_value('#inp')+visible('#rule'))\n   check(tag+'fits','True',str(f.evaluate('document.documentElement.scrollWidth<=innerWidth')))\n  page.close()\n  check('Script and console errors','0',str(len(errors)))\n  check('External requests reaching interceptor','0',str(len(requests)))\n  print(role,json.dumps(dict(browser='Chromium '+browser.version,interaction='Greek input, choices, reset and widths 960 and 320. Separate CSP probe.',expected=' | '.join(a['expected'] for a in checks),actual=' | '.join(a['actual'] for a in checks),assertions=checks,candidate_sha256=digest(candidate)),ensure_ascii=False))\n browser.close()\n",
+        "interaction": "Greek input, choices, reset and widths 960 and 320. Separate CSP probe.",
+        "review": {
+          "notes": "The sigma correction preserves all three unaccented readings and selects ἀρνειός for ἀρνειόσ. Attested examples match the passage. Independent Chromium rerun reproduced all 19 assertions, including both layouts, reset and CSP confinement.",
+          "reviewer": "aec7724c-aee0-4489-a417-5cf35c9d48c3"
+        }
+      }
+    }
+  }
 }
